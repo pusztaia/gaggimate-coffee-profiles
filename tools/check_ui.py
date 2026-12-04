@@ -1,0 +1,181 @@
+"""Developer check of the site in a real browser (needs Playwright with Chromium; not run by CI).
+
+    python tools/check_ui.py [name ...] [--shots DIR]
+
+A name selects the pages (and behaviour checks) whose key starts with it. Every request that does not
+go to the local server this script starts is blocked, so `gaggimate.local` (the real machine) is never
+reached. Exit code 0 only with no failure; each failure is one line: `page device theme: what`.
+"""
+from __future__ import annotations
+
+import argparse
+import functools
+import json
+import sys
+import threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+SIZES = {  # name: (width, height, touch)
+    "desktop": (1280, 800, False),
+    "phone": (440, 956, True),
+    "phone-land": (956, 440, True),
+    "ipad": (820, 1180, True),
+    "ipad-land": (1180, 820, True),
+}
+THEMES = ("dark", "light")
+
+METRICS = r"""touch => {
+  const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+    return r.width > 1 && r.height > 1 && r.bottom + scrollY > 0 && s.visibility !== 'hidden'; };
+  const name = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') +
+    (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/).join('.') : '');
+  const out = [];
+  const over = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+  if (over > 0) out.push(`page is ${over}px wider than the screen`);
+  for (const e of document.querySelectorAll('body *'))
+    if (vis(e) && e.scrollWidth > e.clientWidth + 2 && /(auto|scroll)/.test(getComputedStyle(e).overflowX))
+      out.push(`sideways scroll in ${name(e)} (${e.scrollWidth}>${e.clientWidth})`);
+  if (touch) for (const e of document.querySelectorAll('a[href],button,select,input,summary,label.btn,[role=button]')) {
+    if (e.tagName === 'A' && e.closest('p,li,td') && getComputedStyle(e).display === 'inline') continue;
+    const box = /^(radio|checkbox)$/.test(e.type || '') ? e.closest('label') || e : e;
+    if (!vis(box)) continue;
+    const r = box.getBoundingClientRect();
+    if (r.height < 43.5 || r.width < 43.5) out.push(`touch target ${name(e)} is ${Math.round(r.width)}x${Math.round(r.height)}`);
+  }
+  const rgb = c => { const m = c.match(/-?[\d.]+(e-?\d+)?/g); if (!m) return null; const v = m.map(Number);
+    if (c.startsWith('color(srgb')) { v[0] *= 255; v[1] *= 255; v[2] *= 255; }
+    if (v.length < 4) v.push(1); return v; };
+  const lum = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; };
+    return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); };
+  const background = e => { const layers = [];
+    for (let n = e; n; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor);
+      if (c && c[3] > 0) { layers.push(c); if (c[3] >= 1) break; } }
+    let base = [255, 255, 255];
+    for (const c of layers.reverse()) base = base.map((v, i) => v * (1 - c[3]) + c[i] * c[3]);
+    return base; };
+  const seen = new Set();
+  for (const e of document.querySelectorAll('body *')) {
+    if (!vis(e) || e.closest('svg,option') || e.disabled) continue;
+    if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+    const s = getComputedStyle(e), size = parseFloat(s.fontSize), a = lum(rgb(s.color)), b = lum(background(e));
+    const ratio = (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+    const large = size >= 24 || (size >= 18.66 && +s.fontWeight >= 700);
+    const key = name(e);
+    if (seen.has(key)) continue;
+    if (ratio < (large ? 3 : 4.5)) { seen.add(key); out.push(`contrast ${ratio.toFixed(2)} on ${key} "${e.textContent.trim().slice(0, 25)}"`); }
+    if (size < 11.95) { seen.add(key); out.push(`text ${size.toFixed(1)}px on ${key}`); }
+  }
+  const h1 = [...document.querySelectorAll('h1')].filter(vis).length;
+  if (h1 !== 1) out.push(`${h1} visible h1 headings`);
+  for (const e of document.querySelectorAll('input,select,textarea'))
+    if (vis(e) && !e.labels?.length && !e.getAttribute('aria-label') && !e.getAttribute('aria-labelledby'))
+      out.push(`field without a label: ${name(e)}`);
+  return out;
+}"""
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def pages() -> dict[str, str]:
+    catalog = json.loads((ROOT / "profiles/catalog.json").read_text(encoding="utf-8"))
+    most = max(catalog["profiles"], key=lambda p: len(p["variants"]))["id"]
+    return {
+        "index": "index.html",
+        "profile": "profile.html?id=burundi-mubuga",
+        "profile-many": f"profile.html?id={most}",
+        "profile-missing": "profile.html",
+        "brew": "brew.html?id=burundi-mubuga",
+        "brew-missing": "brew.html",
+        "compare": "compare.html",
+        "finder": "finder.html",
+        "water": "water.html",
+        "documents": "documents.html",
+        "knowledge": "knowledge.html",
+        "add-profile": "add-profile.html",
+        "offline": "offline.html",
+        "shot-viewer": "shot-logs/shot-viewer.html",
+    }
+
+
+def new_page(browser, base, size="desktop", theme="dark", init=None):
+    """A fresh context that can reach only the local server. Returns (context, page, errors)."""
+    width, height, touch = SIZES[size]
+    context = browser.new_context(viewport={"width": width, "height": height}, is_mobile=touch, has_touch=touch,
+                                  color_scheme=theme, service_workers="block")
+    context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
+    if init:
+        context.add_init_script(init)
+    page = context.new_page()
+    errors: list[str] = []
+    page.on("pageerror", lambda error: errors.append(f"page error: {error}"))
+    page.on("console", lambda message: errors.append(f"console: {message.text}") if message.type == "error" else None)
+    return context, page, errors
+
+
+def open_page(page, url):
+    page.goto(url, wait_until="networkidle")
+    page.wait_for_timeout(250)
+
+
+# name -> function(browser, base) -> list of failures
+BEHAVIOURS: dict = {}
+
+
+def behaviour(name):
+    def register(function):
+        BEHAVIOURS[name] = function
+        return function
+    return register
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("names", nargs="*")
+    parser.add_argument("--shots", type=Path)
+    args = parser.parse_args()
+    wanted = lambda key: not args.names or any(key.startswith(n) for n in args.names)
+    selected = {key: path for key, path in pages().items() if wanted(key)}
+    behaviours = {key: f for key, f in BEHAVIOURS.items() if wanted(key)}
+    if not selected and not behaviours:
+        print(f"nothing matches {args.names}")
+        return 2
+    if args.shots:
+        args.shots.mkdir(parents=True, exist_ok=True)
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(QuietHandler, directory=str(ROOT)))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_port}/"
+    failures: list[str] = []
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        for size in SIZES:
+            for theme in THEMES:
+                context, page, errors = new_page(browser, base, size, theme)
+                for key, path in selected.items():
+                    errors.clear()
+                    open_page(page, base + path)
+                    found = page.evaluate(METRICS, SIZES[size][2]) + errors
+                    failures += [f"{key} {size} {theme}: {what}" for what in found]
+                    if args.shots:
+                        page.screenshot(path=str(args.shots / f"{key}-{size}-{theme}.png"), full_page=True)
+                context.close()
+        for key, function in behaviours.items():
+            failures += [f"{key}: {what}" for what in function(browser, base)]
+        browser.close()
+    server.shutdown()
+    for line in failures:
+        print(line)
+    print(f"{len(failures)} failure(s) in {len(selected)} page(s), {len(behaviours)} behaviour check(s)")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.exit(main())
