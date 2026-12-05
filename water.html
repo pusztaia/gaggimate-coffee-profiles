@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" href="assets/icons/icon-192.png" type="image/png">
-<link rel="stylesheet" href="assets/css/theme.css?v=23">
+<link rel="stylesheet" href="assets/css/theme.css?v=24">
 <!-- the theme before the first paint (see assets/js/site-shell.js) -->
 <script>(function(){var m;try{m=localStorage.getItem("gm-theme");if(!m){m=localStorage.getItem("gaggimate-theme");if(m){localStorage.setItem("gm-theme",m);localStorage.removeItem("gaggimate-theme");}}}catch(e){}if(m!=="light"&&m!=="dark")m=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=m;})();</script>
 <style>
@@ -50,7 +50,7 @@ ul.plain{margin:.4rem 0 0;padding-left:1.1rem}
 @media(max-width:760px){.calc-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="assets/css/app.css?v=23">
+<link rel="stylesheet" href="assets/css/app.css?v=24">
 </head>
 <body>
 <header class="topbar">
@@ -61,7 +61,7 @@ ul.plain{margin:.4rem 0 0;padding-left:1.1rem}
     </div>
   </div>
 </header>
-<script src="assets/js/site-shell.js?v=23"></script>
+<script src="assets/js/site-shell.js?v=24"></script>
 <main class="container">
   <h1 data-i18n="title">Kávévíz</h1>
   <p class="lead" data-i18n="lead">Reprodukálható vízprofilok desztillált vízből, Epsom-sóval (MgSO4·7H2O) és szódabikarbónával (NaHCO3). Az Epsom-só adja a GH-t (összkeménység), a szódabikarbóna a KH-t (alkalinitás) — a többi változót (őrlés, hozam, hőmérséklet) előbb állítsd be.</p>
@@ -273,6 +273,6 @@ $("#recipeCards").addEventListener("click",event=>{
 
 applyLang(storageGet("gaggimate-lang")||"hu");
 </script>
-<script src="assets/js/pwa-register.js?v=23"></script>
+<script src="assets/js/pwa-register.js?v=24"></script>
 </body>
 </html>

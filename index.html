@@ -9,10 +9,10 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" href="assets/icons/icon-192.png" type="image/png">
-<link rel="stylesheet" href="assets/css/theme.css?v=23">
+<link rel="stylesheet" href="assets/css/theme.css?v=24">
 <!-- the theme before the first paint (see assets/js/site-shell.js) -->
 <script>(function(){var m;try{m=localStorage.getItem("gm-theme");if(!m){m=localStorage.getItem("gaggimate-theme");if(m){localStorage.setItem("gm-theme",m);localStorage.removeItem("gaggimate-theme");}}}catch(e){}if(m!=="light"&&m!=="dark")m=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=m;})();</script>
-<link rel="stylesheet" href="assets/css/app.css?v=23">
+<link rel="stylesheet" href="assets/css/app.css?v=24">
 </head>
 <body>
 <a class="skip" href="#main">Ugrás a tartalomhoz</a>
@@ -26,7 +26,7 @@
     </div>
   </div>
 </header>
-<script src="assets/js/site-shell.js?v=23"></script>
+<script src="assets/js/site-shell.js?v=24"></script>
 
 <main id="main">
 <div class="container">
@@ -69,8 +69,8 @@
 </div>
 </main>
 
-<script src="assets/js/md-modal.js?v=23"></script>
-<script src="assets/js/profile-chart.js?v=23"></script>
+<script src="assets/js/md-modal.js?v=24"></script>
+<script src="assets/js/profile-chart.js?v=24"></script>
 <script>
 "use strict";
 {const moved={"#documents":"documents.html","#knowledge":"knowledge.html","#modular":"add-profile.html"}[location.hash];if(moved)location.replace(moved);}
@@ -276,13 +276,23 @@ function targetText(phase){
   });
   return parts.join(" · ");
 }
+function pumpText(p){
+  const pump=p.pump||{},flow=pump.target==="flow";
+  const val=(v,u)=>Number(v)===-1?"mint előtte":`${formatNumber(v)} ${u}`; // firmware: -1 keeps the value measured at phase entry
+  let s=flow?val(pump.flow,"ml/s"):val(pump.pressure,"bar");
+  const lim=Number(flow?pump.pressure:pump.flow);
+  if(lim>0)s+=` (max ${formatNumber(lim)} ${flow?"bar":"ml/s"})`;
+  const tr=p.transition||{};
+  if(tr.type&&tr.type!=="instant"&&Number(tr.duration)>0)s+=`, ${tr.type} ${formatNumber(tr.duration)} s`;
+  return s;
+}
 function phasesHTML(profile){
-  if(!profile?.phases?.length)return '<div class="phase-row"><strong>JSON betöltésre vár</strong><span>—</span><span class="target">—</span></div>';
-  return profile.phases.slice(0,7).map((p,index)=>{
-    const pump=p.pump||{};
-    const target=pump.target==="flow"?`${formatNumber(pump.flow)} ml/s`:`${formatNumber(pump.pressure)} bar`;
-    return `<div class="phase-row"><strong>${index+1}. ${esc(p.name||"Fázis")}</strong><span>${esc(target)} · ${formatNumber(p.duration,0)} s</span><span class="target">${esc(targetText(p))}</span></div>`;
+  if(!profile?.phases?.length)return '<p class="phase-empty">JSON betöltésre vár</p>';
+  const rows=profile.phases.map(p=>{
+    const temp=resolveTemperature(p,profile.temperature);
+    return `<tr><td>${esc(p.name||"Fázis")}</td><td>${esc(pumpText(p))}</td><td>${temp?`${formatNumber(temp)} °C`:"fűtés ki"}</td><td>${formatNumber(p.duration,0)} s</td><td>${esc(targetText(p))}</td></tr>`;
   }).join("");
+  return `<div class="tablebox"><table class="phase-table" aria-label="Fázisok"><tr><th scope="col">Fázis</th><th scope="col">Pumpa</th><th scope="col">Hő</th><th scope="col">Idő</th><th scope="col">Kilépés</th></tr>${rows}</table></div>`;
 }
 
 function renderProfiles(){
@@ -492,6 +502,6 @@ $("#tasteToggle").addEventListener("click",()=>setTasteExpanded($("#tasteRow").h
 if(location.protocol==="file:"){$("#catalogStatus").className="status error";$("#catalogStatus").innerHTML="<strong>Helyi fájl mód észlelve.</strong><br>A böngésző a kapcsolódó JSON/Markdown fájlokat valószínűleg nem engedi betölteni. Indíts helyi szervert: <code>python -m http.server 8000</code>.";}
 loadCatalog();
 </script>
-<script src="assets/js/pwa-register.js?v=23"></script>
+<script src="assets/js/pwa-register.js?v=24"></script>
 </body>
 </html>

@@ -135,9 +135,12 @@ input[type="radio"],input[type="checkbox"]{accent-color:var(--accent)}
 .chart-fallback{min-height:230px;display:grid;place-items:center;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--gm-radius-item);padding:1rem;overflow-wrap:anywhere}
 .chart-legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:13px;padding:6px 8px 0}.chart-legend i{display:inline-block;width:18px;height:3px;border-radius:99px;margin-right:5px;vertical-align:middle}
 .chart-legend .p i{background:var(--blue)}.chart-legend .f i{background:var(--flow)}.chart-legend .t i{background:none;height:0;border-top:2px dashed var(--temp)}
-.profile-card .phase-list{display:grid;gap:6px;padding:4px 14px 14px}
-.profile-card .phase-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:var(--gm-radius-control);padding:8px 10px;font-size:13px}
-.profile-card .phase-row strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.profile-card .phase-row span{color:var(--muted)}.profile-card .phase-row .target{color:var(--text);font-weight:600}
+.profile-card .phase-list{padding:4px 14px 14px}
+.profile-card .tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:var(--gm-radius-control)}
+.profile-card .phase-table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+.profile-card .phase-table th,.profile-card .phase-table td{text-align:left;padding:6px;vertical-align:top;overflow-wrap:anywhere}
+.profile-card .phase-table th{background:var(--surface2);color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.02em}
+.profile-card .phase-table tr+tr td{border-top:1px solid var(--line)}.profile-card .phase-empty{color:var(--muted);font-size:13px;margin:0}
 .card-details{border-top:1px solid var(--line);margin-top:2px}
 .card-details summary{cursor:pointer;list-style:none;padding:12px 18px;font-weight:600;font-size:14px;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
 .card-details summary:hover{color:var(--text)}
@@ -190,7 +193,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 
 .footer-space{height:2rem}
 @media(max-width:1100px){.modular{grid-template-columns:minmax(0,1fr)}.setup-grid,.docs-grid{grid-template-columns:repeat(2,1fr)}.toolbar{grid-template-columns:1fr 1fr}.toolbar .field{grid-column:1/-1}}
-@media(max-width:760px){div.container>.hero{padding:20px 0 4px}.setup-grid,.docs-grid,.toolbar{grid-template-columns:minmax(0,1fr)}.card-stats{grid-template-columns:repeat(2,1fr)}.card-stat:nth-child(2){border-right:0}.card-stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.section-head{display:block}.profile-card .phase-row{grid-template-columns:minmax(0,1fr) auto}.profile-card .phase-row .target{grid-column:1/-1}.brand-name{font-size:18px}}
+@media(max-width:760px){div.container>.hero{padding:20px 0 4px}.setup-grid,.docs-grid,.toolbar{grid-template-columns:minmax(0,1fr)}.card-stats{grid-template-columns:repeat(2,1fr)}.card-stat:nth-child(2){border-right:0}.card-stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.section-head{display:block}.brand-name{font-size:18px}}
 @media(max-width:359px){.brand-name{display:none}}
 @media(max-width:760px){
   .toolbar.catalog-toolbar{grid-template-columns:minmax(0,1fr) auto}
@@ -212,3 +215,59 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 #swUpdateBanner{position:fixed;left:0;right:0;bottom:0;z-index:300;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line-strong);box-shadow:var(--shadow)}
 @media(max-width:760px){#swUpdateBanner{bottom:calc(57px + env(safe-area-inset-bottom,0px));padding-bottom:10px}}
 @media print{.topbar,.toolbar,.filter-row,.card-actions,.docs-grid,#knowledgeGroups,.modular,.modal,.site-menu,.site-tabs{display:none!important}body{background:#fff}.profile-card,.setup-card{break-inside:avoid}.profile-grid{grid-template-columns:1fr 1fr}}
+
+/* Bento + glass layer (2026-12-05): larger radii, translucent blurred surfaces over a soft colour field,
+   bento tiles for the setup and document grids. Overrides the rules above; every page gets it. */
+:root{
+  --gm-radius-panel:20px;--gm-radius-item:14px;--gm-radius-control:12px;
+  --glass:color-mix(in srgb,var(--gm-surface) 74%,transparent);
+  --glass-strong:color-mix(in srgb,var(--gm-surface) 88%,transparent);
+  --glass-line:color-mix(in srgb,var(--gm-text) 11%,transparent);
+  --glass-hi:inset 0 1px 0 color-mix(in srgb,#fff 7%,transparent);
+  --glass-blur:saturate(1.4) blur(18px);
+  --lift:0 18px 40px -18px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.18);
+}
+:root[data-theme="light"]{--glass:color-mix(in srgb,var(--gm-surface) 80%,transparent);--glass-hi:inset 0 1px 0 rgba(255,255,255,.8);--lift:0 18px 40px -20px rgba(30,45,40,.35),0 2px 6px rgba(30,45,40,.08)}
+body{position:relative;isolation:isolate}
+/* the colour field the glass blurs; fixed, so scrolling repaints nothing */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60vw 50vh at 8% -5%,color-mix(in srgb,var(--gm-accent) 22%,transparent),transparent 70%),
+    radial-gradient(50vw 45vh at 100% 20%,color-mix(in srgb,var(--gm-temp) 14%,transparent),transparent 70%),
+    radial-gradient(55vw 50vh at 40% 110%,color-mix(in srgb,var(--gm-pressure) 14%,transparent),transparent 70%),var(--gm-bg)}
+.topbar{background:color-mix(in srgb,var(--gm-bg) 62%,transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-bottom-color:var(--glass-line)}
+.site-nav a[aria-current="page"]::after{height:2px;border-radius:2px;box-shadow:0 0 12px var(--accent)}
+:is(.profile-card,.card,.picker,.doc-card,.step,.status,.code-card,.setup-card,.empty,.md-toc,dialog){
+  background:var(--glass);border:1px solid var(--glass-line);box-shadow:var(--glass-hi),var(--lift);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.code-card{background:color-mix(in srgb,var(--gm-sunken) 80%,transparent)}
+dialog{background:var(--glass-strong)}
+dialog::backdrop{background:rgba(8,6,4,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.modal-head{background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.site-tabs{background:color-mix(in srgb,var(--gm-surface) 70%,transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-top-color:var(--glass-line)}
+.profile-card{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,border-color .25s ease}
+.profile-card:hover,.doc-card:hover{border-color:color-mix(in srgb,var(--card-accent,var(--accent)) 55%,var(--glass-line))}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.profile-card:hover{transform:translateY(-3px)}}
+.card-top:before{width:auto;height:3px;right:0;bottom:auto;background:linear-gradient(90deg,var(--card-accent),var(--card-accent2),transparent)}
+.card-stats{gap:8px;padding:0 14px 12px;border:0}
+.card-stat,.card-stat:last-child,.card-stat:nth-child(2){border:1px solid var(--glass-line);border-radius:var(--gm-radius-item);background:color-mix(in srgb,var(--gm-surface-2) 70%,transparent)}
+.card-details,.card-actions,.card-details[open] summary{border-color:var(--glass-line)}
+.btn,.filter,.icon-btn,.modal-close{border-radius:999px}
+.btn.primary{background-color:var(--accent);background-image:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 6px 18px -8px var(--accent)}
+.btn.primary:hover{filter:brightness(1.06)}
+select,input[type="text"],input[type="number"],input[type="search"],textarea{background:color-mix(in srgb,var(--gm-sunken) 75%,transparent);border-color:var(--glass-line)}
+:is(.btn,.filter,.icon-btn,a,select,input,summary,button):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* bento tiles */
+.setup-grid{gap:12px;background:none;border:0;overflow:visible}
+.setup-card{border-radius:var(--gm-radius-panel)}
+@media(min-width:1101px){
+  .setup-grid{grid-template-columns:repeat(6,1fr)}
+  .setup-grid>.setup-card{grid-column:span 2}
+  .setup-grid>.setup-card:nth-child(-n+2){grid-column:span 3}
+  .docs-grid>.doc-card:first-child{grid-column:span 2}
+}
+.setup-grid>.setup-card:first-child{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,var(--glass)),var(--glass))}
+.docs-grid{gap:14px}
+.doc-icon{border-radius:12px;background:linear-gradient(135deg,var(--gm-accent-soft),color-mix(in srgb,var(--gm-pressure) 14%,transparent))}
+.profile-card .tablebox{border-color:var(--glass-line);border-radius:var(--gm-radius-item)}
+.profile-card .phase-table th{background:color-mix(in srgb,var(--gm-surface-2) 70%,transparent)}
+@media(prefers-reduced-transparency:reduce){:is(.profile-card,.card,.picker,.doc-card,.step,.status,.code-card,.setup-card,.empty,.md-toc,dialog,.topbar,.site-tabs,.modal-head){background:var(--gm-surface);-webkit-backdrop-filter:none;backdrop-filter:none}}
