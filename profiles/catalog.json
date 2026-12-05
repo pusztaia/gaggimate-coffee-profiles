@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-10-13",
+  "updated": "2026-12-05",
   "defaults": {
     "dose": 18.5,
     "rpm": 1200,
@@ -89,6 +89,18 @@
           "kind": "scale",
           "file": "costa-rica-san-calletano-40s-scale-v1.json",
           "default": true
+        },
+        {
+          "id": "costa-rica-san-calletano-modern-sweet-18g",
+          "label": "Modern Sweet · 18 g",
+          "kind": "general",
+          "file": "costa-rica-san-calletano-modern-sweet-18g.json"
+        },
+        {
+          "id": "costa-rica-san-calletano-modern-sweet-19g",
+          "label": "Modern Sweet · 19 g",
+          "kind": "general",
+          "file": "costa-rica-san-calletano-modern-sweet-19g.json"
         }
       ]
     },
@@ -119,6 +131,18 @@
           "kind": "scale",
           "file": "ethiopia-halo-beriti-39s-scale-v2.json",
           "default": true
+        },
+        {
+          "id": "ethiopia-halo-beriti-grind12-v2",
+          "label": "Scale V2 · őrlés 12",
+          "kind": "general",
+          "file": "ethiopia-halo-beriti-grind12-v2.json"
+        },
+        {
+          "id": "ethiopia-halo-beriti-bloom-decline-19g",
+          "label": "Bloom & Decline · 19 g",
+          "kind": "general",
+          "file": "ethiopia-halo-beriti-bloom-decline-19g.json"
         }
       ]
     },
@@ -149,6 +173,18 @@
           "kind": "scale",
           "file": "kenya-kii-aa-40s-scale-v1.json",
           "default": true
+        },
+        {
+          "id": "kenya-kainamui-aa-bloom-decline-20g-44g",
+          "label": "Bloom & Decline · 20 g / 44 g",
+          "kind": "general",
+          "file": "kenya-kainamui-aa-bloom-decline-20g-44g.json"
+        },
+        {
+          "id": "kenya-kainamui-aa-bloom-decline",
+          "label": "Bloom & Decline · gépen",
+          "kind": "general",
+          "file": "kenya-kainamui-aa-bloom-decline.json"
         }
       ]
     },
@@ -329,6 +365,18 @@
           "label": "Manual 31 s",
           "kind": "manual",
           "file": "el-salvador-ochupse-manual.json"
+        },
+        {
+          "id": "el-salvador-ochupse-93c-v3-18-5g",
+          "label": "Scale V3 · 18,5 g / 41 g",
+          "kind": "general",
+          "file": "el-salvador-ochupse-93c-v3-18-5g.json"
+        },
+        {
+          "id": "el-salvador-ochupse-modern-sweet-19g",
+          "label": "Modern Sweet · 19 g",
+          "kind": "general",
+          "file": "el-salvador-ochupse-modern-sweet-19g.json"
         }
       ]
     },
@@ -359,6 +407,18 @@
           "kind": "scale",
           "file": "honduras-las-calaveras-scale.json",
           "default": true
+        },
+        {
+          "id": "honduras-las-calaveras-modern-sweet-19g",
+          "label": "Modern Sweet · 19 g",
+          "kind": "general",
+          "file": "honduras-las-calaveras-modern-sweet-19g.json"
+        },
+        {
+          "id": "honduras-las-calaveras-modern-sweet-machine",
+          "label": "Modern Sweet · gépen",
+          "kind": "general",
+          "file": "honduras-las-calaveras-modern-sweet-machine.json"
         }
       ]
     },
@@ -409,6 +469,18 @@
           "file": "kirinyaga-37s-b702.json"
         },
         {
+          "id": "kirinyaga-bloom-decline-18g",
+          "label": "Bloom & Decline · 18 g",
+          "kind": "general",
+          "file": "kirinyaga-bloom-decline-18g.json"
+        },
+        {
+          "id": "kirinyaga-bloom-decline-19g",
+          "label": "Bloom & Decline · 19 g",
+          "kind": "general",
+          "file": "kirinyaga-bloom-decline-19g.json"
+        },
+        {
           "id": "kirinyaga-filter-b702",
           "label": "Kirinyaga Filter B702",
           "kind": "general",
@@ -419,6 +491,32 @@
           "label": "Kirinyaga PB Tea Rose - B702 Scale V4",
           "kind": "general",
           "file": "kirinyaga-v4-b702.json"
+        }
+      ]
+    },
+    {
+      "id": "pid-calibration",
+      "folder": "pid-calibration",
+      "title": "PID Calibration v2.1",
+      "subtitle": "10 min hold, 2 simulated shots with 180 s recovery, back-to-back pair, 300 s final recovery",
+      "origin": "Általános espresso profil",
+      "process": "profil",
+      "notes": [],
+      "grind": "recept szerint",
+      "dose": 18.5,
+      "yield": "—",
+      "expectedTime": "1440 s",
+      "page": null,
+      "accent": "#8c294b",
+      "accent2": "#bc5271",
+      "featured": false,
+      "variants": [
+        {
+          "id": "pid-calibration-v2-1",
+          "label": "PID Calibration v2.1",
+          "kind": "general",
+          "file": "pid-calibration-v2-1.json",
+          "default": true
         }
       ]
     },

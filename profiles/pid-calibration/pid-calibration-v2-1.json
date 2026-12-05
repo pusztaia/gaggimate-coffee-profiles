@@ -1,0 +1,223 @@
+{
+  "label": "PID Calibration v2.1",
+  "type": "pro",
+  "description": "10 min hold, 2 simulated shots with 180 s recovery, back-to-back pair, 300 s final recovery",
+  "temperature": 90,
+  "utility": false,
+  "phases": [
+    {
+      "name": "Warmup 1",
+      "phase": "brew",
+      "valve": 0,
+      "duration": 300,
+      "temperature": 90,
+      "transition": {
+        "type": "instant",
+        "duration": 0,
+        "adaptive": true
+      },
+      "pump": 0
+    },
+    {
+      "name": "Warmup 2",
+      "phase": "brew",
+      "valve": 0,
+      "duration": 300,
+      "temperature": 90,
+      "transition": {
+        "type": "instant",
+        "duration": 0,
+        "adaptive": true
+      },
+      "pump": 0
+    },
+    {
+      "name": "Shot 1 fill 3.0ml/s",
+      "phase": "brew",
+      "valve": 1,
+      "duration": 5,
+      "temperature": 90,
+      "transition": {
+        "type": "instant",
+        "duration": 0,
+        "adaptive": true
+      },
+      "pump": {
+        "target": "flow",
+        "pressure": 0,
+        "flow": 3
+      }
+    },
+    {
+      "name": "Shot 1 main 1.8ml/s",
+      "phase": "brew",
+      "valve": 1,
+      "duration": 25,
+      "temperature": 90,
+      "transition": {
+        "type": "instant",
+        "duration": 0,
+        "adaptive": true
+      },
+      "pump": {
+        "target": "flow",
+        "pressure": 0,
+        "flow": 1.8
+      }
+    },
+    {
+      "name": "Rest",
+      "phase": "brew",
+      "valve": 0,
+      "duration": 180,
+      "temperature": 90,
+      "transition": {
+        "type": "instant",
+        "duration": 0,
+        "adaptive": true
+      },
+      "pump": 0
+    },
+    {
+      "name": "Shot 2 fill 3.0ml/s",
+      "phase": "brew",
+      "valve": 1,
+      "duration": 5,
+      "temperature": 90,
+      "transition": {
+        "type": "instant",
+        "duration": 0,
+        "adaptive": true
+      },
+      "pump": {
+        "target": "flow",
+        "pressure": 0,
+        "flow": 3
+      }
+    },
+    {
+      "name": "Shot 2 main 1.8ml/s",
+      "phase": "brew",
+      "valve": 1,
+      "duration": 25,
+      "temperature": 90,
+      "transition": {
+        "type": "instant",
+        "duration": 0,
+        "adaptive": true
+      },
+      "pump": {
+        "target": "flow",
+        "pressure": 0,
+        "flow": 1.8
+      }
+    },
+    {
+      "name": "Rest",
+      "phase": "brew",
+      "valve": 0,
+      "duration": 180,
+      "temperature": 90,
+      "transition": {
+        "type": "instant",
+        "duration": 0,
+        "adaptive": true
+      },
+      "pump": 0
+    },
+    {
+      "name": "Shot 3 fill 3.0ml/s",
+      "phase": "brew",
+      "valve": 1,
+      "duration": 5,
+      "temperature": 90,
+      "transition": {
+        "type": "instant",
+        "duration": 0,
+        "adaptive": true
+      },
+      "pump": {
+        "target": "flow",
+        "pressure": 0,
+        "flow": 3
+      }
+    },
+    {
+      "name": "Shot 3 main 1.8ml/s",
+      "phase": "brew",
+      "valve": 1,
+      "duration": 25,
+      "temperature": 90,
+      "transition": {
+        "type": "instant",
+        "duration": 0,
+        "adaptive": true
+      },
+      "pump": {
+        "target": "flow",
+        "pressure": 0,
+        "flow": 1.8
+      }
+    },
+    {
+      "name": "Short rest",
+      "phase": "brew",
+      "valve": 0,
+      "duration": 60,
+      "temperature": 90,
+      "transition": {
+        "type": "instant",
+        "duration": 0,
+        "adaptive": true
+      },
+      "pump": 0
+    },
+    {
+      "name": "Shot 4 fill 3.0ml/s",
+      "phase": "brew",
+      "valve": 1,
+      "duration": 5,
+      "temperature": 90,
+      "transition": {
+        "type": "instant",
+        "duration": 0,
+        "adaptive": true
+      },
+      "pump": {
+        "target": "flow",
+        "pressure": 0,
+        "flow": 3
+      }
+    },
+    {
+      "name": "Shot 4 main 1.8ml/s",
+      "phase": "brew",
+      "valve": 1,
+      "duration": 25,
+      "temperature": 90,
+      "transition": {
+        "type": "instant",
+        "duration": 0,
+        "adaptive": true
+      },
+      "pump": {
+        "target": "flow",
+        "pressure": 0,
+        "flow": 1.8
+      }
+    },
+    {
+      "name": "Rest",
+      "phase": "brew",
+      "valve": 0,
+      "duration": 300,
+      "temperature": 90,
+      "transition": {
+        "type": "instant",
+        "duration": 0,
+        "adaptive": true
+      },
+      "pump": 0
+    }
+  ]
+}

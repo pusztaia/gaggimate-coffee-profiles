@@ -1,0 +1,131 @@
+{
+  "label": "Ethiopia Halo Beriti - Scale V2",
+  "type": "pro",
+  "description": "19 g / 43.5 g target / pump stop 42.0 g / 94.0 C / grind 12",
+  "temperature": 94,
+  "utility": false,
+  "phases": [
+    {
+      "name": "Gentle Wetting",
+      "phase": "preinfusion",
+      "valve": 1,
+      "duration": 6,
+      "temperature": 94,
+      "transition": {
+        "type": "ease-out",
+        "target": "time",
+        "duration": 2,
+        "adaptive": false
+      },
+      "pump": {
+        "target": "flow",
+        "pressure": 0,
+        "flow": 4.5
+      }
+    },
+    {
+      "name": "Saturation",
+      "phase": "preinfusion",
+      "valve": 1,
+      "duration": 7,
+      "temperature": 94,
+      "transition": {
+        "type": "instant",
+        "target": "time",
+        "duration": 0,
+        "adaptive": true
+      },
+      "pump": {
+        "target": "pressure",
+        "pressure": 2,
+        "flow": 3.5
+      }
+    },
+    {
+      "name": "Bloom",
+      "phase": "preinfusion",
+      "valve": 1,
+      "duration": 4,
+      "temperature": 94,
+      "transition": {
+        "type": "ease-out",
+        "target": "time",
+        "duration": 2,
+        "adaptive": true
+      },
+      "pump": {
+        "target": "pressure",
+        "pressure": 0.5,
+        "flow": 0
+      }
+    },
+    {
+      "name": "Smooth Ramp",
+      "phase": "brew",
+      "valve": 1,
+      "duration": 5,
+      "temperature": 94,
+      "transition": {
+        "type": "linear",
+        "target": "time",
+        "duration": 5,
+        "adaptive": true
+      },
+      "pump": {
+        "target": "pressure",
+        "pressure": 6.8,
+        "flow": 2.3
+      }
+    },
+    {
+      "name": "Main Extraction",
+      "phase": "brew",
+      "valve": 1,
+      "duration": 18,
+      "temperature": 94,
+      "transition": {
+        "type": "instant",
+        "target": "time",
+        "duration": 0,
+        "adaptive": true
+      },
+      "pump": {
+        "target": "pressure",
+        "pressure": 7,
+        "flow": 2.1
+      },
+      "targets": [
+        {
+          "type": "volumetric",
+          "operator": "gte",
+          "value": 39.5
+        }
+      ]
+    },
+    {
+      "name": "Clean Finish",
+      "phase": "brew",
+      "valve": 1,
+      "duration": 14,
+      "temperature": 94,
+      "transition": {
+        "type": "linear",
+        "target": "time",
+        "duration": 4,
+        "adaptive": true
+      },
+      "pump": {
+        "target": "pressure",
+        "pressure": 5,
+        "flow": 1.6
+      },
+      "targets": [
+        {
+          "type": "volumetric",
+          "operator": "gte",
+          "value": 42
+        }
+      ]
+    }
+  ]
+}

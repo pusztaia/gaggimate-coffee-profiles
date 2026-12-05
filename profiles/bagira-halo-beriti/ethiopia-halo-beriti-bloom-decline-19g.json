@@ -1,0 +1,138 @@
+{
+  "label": "Ethiopia Halo Beriti · Bloom & Decline",
+  "type": "pro",
+  "description": "Bean: Ethiopia Halo Beriti (Bagira Coffee). Base process: Washed. Fermentation: None. Roast: Light. Bean age: Rested. Dose: 19 g. Ratio: 1:2.22. Archetype: Bloom & Decline. Bluetooth scale: Yes.",
+  "temperature": 93.8,
+  "dose": 19,
+  "utility": false,
+  "phases": [
+    {
+      "name": "Wetting",
+      "phase": "preinfusion",
+      "valve": 1,
+      "duration": 6,
+      "temperature": 93.8,
+      "transition": {
+        "type": "ease-out",
+        "duration": 2,
+        "adaptive": false
+      },
+      "pump": {
+        "target": "flow",
+        "pressure": 0,
+        "flow": 4.5
+      }
+    },
+    {
+      "name": "Saturation",
+      "phase": "preinfusion",
+      "valve": 1,
+      "duration": 6,
+      "temperature": 93.8,
+      "transition": {
+        "type": "ease-out",
+        "duration": 2,
+        "adaptive": false
+      },
+      "pump": {
+        "target": "pressure",
+        "pressure": 2,
+        "flow": 3.5
+      }
+    },
+    {
+      "name": "Bloom",
+      "phase": "preinfusion",
+      "valve": 1,
+      "duration": 5,
+      "temperature": 93.8,
+      "transition": {
+        "type": "ease-out",
+        "duration": 2,
+        "adaptive": true
+      },
+      "pump": {
+        "target": "pressure",
+        "pressure": 0.5,
+        "flow": 0
+      }
+    },
+    {
+      "name": "Ramp",
+      "phase": "brew",
+      "valve": 1,
+      "duration": 4,
+      "temperature": 93.8,
+      "transition": {
+        "type": "ease-in-out",
+        "duration": 3,
+        "adaptive": true
+      },
+      "pump": {
+        "target": "pressure",
+        "pressure": 7.75,
+        "flow": 2.6
+      },
+      "targets": [
+        {
+          "type": "pumped",
+          "operator": "gte",
+          "value": 100
+        },
+        {
+          "type": "pressure",
+          "operator": "gte",
+          "value": 7.45
+        }
+      ]
+    },
+    {
+      "name": "Main",
+      "phase": "brew",
+      "valve": 1,
+      "duration": 16,
+      "temperature": 93.8,
+      "transition": {
+        "type": "instant",
+        "duration": 0,
+        "adaptive": true
+      },
+      "pump": {
+        "target": "pressure",
+        "pressure": 7.75,
+        "flow": 2.32
+      },
+      "targets": [
+        {
+          "type": "volumetric",
+          "operator": "gte",
+          "value": 38
+        }
+      ]
+    },
+    {
+      "name": "Decline",
+      "phase": "brew",
+      "valve": 1,
+      "duration": 20,
+      "temperature": 93.5,
+      "transition": {
+        "type": "linear",
+        "duration": 11,
+        "adaptive": true
+      },
+      "pump": {
+        "target": "pressure",
+        "pressure": 5.75,
+        "flow": 1.7
+      },
+      "targets": [
+        {
+          "type": "volumetric",
+          "operator": "gte",
+          "value": 40.7
+        }
+      ]
+    }
+  ]
+}

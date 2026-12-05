@@ -48,6 +48,12 @@
       "maximum": 150,
       "description": "Boiler setpoint in °C for the whole profile. Individual phases override this by setting a non-zero `phase.temperature`. Web UI accepts 0–150 °C; firmware hard limits are `MIN_TEMP=0` and `MAX_TEMP=160` (`src/display/core/constants.h:15-16`) — the parser itself does not clamp at load time, so profiles outside this range should be treated as invalid by validators even though the firmware will parse them."
     },
+    "dose": {
+      "type": "number",
+      "minimum": 0,
+      "default": 0,
+      "description": "Coffee dose in grams (`src/display/models/profile.h:331`). Used by `ratio` targets (stop weight = ratio × dose); `0` = not set. BenchMate's generator writes it."
+    },
     "favorite": {
       "type": "boolean",
       "default": false,

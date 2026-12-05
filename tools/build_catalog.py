@@ -65,6 +65,7 @@ PROFILE_ROOT_KEYS = {
     "type",
     "description",
     "temperature",
+    "dose",
     "favorite",
     "selected",
     "utility",

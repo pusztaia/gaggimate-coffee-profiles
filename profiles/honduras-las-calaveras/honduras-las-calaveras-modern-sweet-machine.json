@@ -1,0 +1,125 @@
+{
+  "label": "Honduras Las Calaveras · Modern Sweet",
+  "type": "pro",
+  "description": "Honduras Las Calaveras (Impresso Micro Rostery) · Natural, Anaerobic · Light · Old · 19 g, 1:2.11 · Modern Sweet · BT scale",
+  "temperature": 94.2,
+  "dose": 19,
+  "utility": false,
+  "phases": [
+    {
+      "name": "Prewet",
+      "phase": "preinfusion",
+      "valve": 1,
+      "duration": 5,
+      "temperature": 94.7,
+      "transition": {
+        "type": "ease-out",
+        "target": "time",
+        "duration": 2,
+        "adaptive": false
+      },
+      "pump": {
+        "target": "flow",
+        "pressure": 0,
+        "flow": 4
+      },
+      "targets": [
+        {
+          "type": "pumped",
+          "operator": "gte",
+          "value": 100
+        },
+        {
+          "type": "pressure",
+          "operator": "gte",
+          "value": 0.8
+        }
+      ]
+    },
+    {
+      "name": "Soak",
+      "phase": "preinfusion",
+      "valve": 1,
+      "duration": 6,
+      "temperature": 94.5,
+      "transition": {
+        "type": "ease-out",
+        "target": "time",
+        "duration": 2,
+        "adaptive": false
+      },
+      "pump": {
+        "target": "pressure",
+        "pressure": 2.2,
+        "flow": 0
+      },
+      "targets": [
+        {
+          "type": "pumped",
+          "operator": "gte",
+          "value": 100
+        },
+        {
+          "type": "flow",
+          "operator": "lte",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Ramp",
+      "phase": "brew",
+      "valve": 1,
+      "duration": 6,
+      "temperature": 94.2,
+      "transition": {
+        "type": "ease-in-out",
+        "target": "time",
+        "duration": 3,
+        "adaptive": true
+      },
+      "pump": {
+        "target": "pressure",
+        "pressure": 7.75,
+        "flow": 2.2
+      },
+      "targets": [
+        {
+          "type": "pumped",
+          "operator": "gte",
+          "value": 100
+        },
+        {
+          "type": "pressure",
+          "operator": "gte",
+          "value": 7.35
+        }
+      ]
+    },
+    {
+      "name": "Extraction",
+      "phase": "brew",
+      "valve": 1,
+      "duration": 27,
+      "temperature": 94.2,
+      "transition": {
+        "type": "instant",
+        "target": "time",
+        "duration": 0,
+        "adaptive": true
+      },
+      "pump": {
+        "target": "flow",
+        "pressure": 8.05,
+        "flow": 2.2
+      },
+      "targets": [
+        {
+          "type": "volumetric",
+          "operator": "gte",
+          "value": 38.6
+        }
+      ]
+    }
+  ]
+}
