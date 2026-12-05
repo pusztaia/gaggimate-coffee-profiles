@@ -265,7 +265,7 @@ function profileStats(entry){
     dose:entry.dose?`${String(entry.dose).replace(".",",")} g`:"—",
     yield:target?`${formatNumber(target)} g`:entry.yield||"—",
     temp:p&&Number.isFinite(Number(p.temperature))?`${formatNumber(p.temperature)} °C`:"—",
-    time:p?`${formatNumber(totalDuration(p),0)} s max`:entry.expectedTime||"—"
+    time:p?`${formatNumber(totalDuration(p),0)} s`:entry.expectedTime||"—"
   };
 }
 function targetText(phase){
