@@ -198,6 +198,40 @@ def check_shell(browser, base):
     return failures
 
 
+@behaviour("dialog")
+def check_markdown_dialog(browser, base):
+    failures = []
+    context, page, errors = new_page(browser, base, "phone")
+    open_page(page, base + "documents.html")
+    opener = page.locator(".doc-open").first
+    opener.focus()
+    page.keyboard.press("Enter")
+    page.wait_for_timeout(400)
+    inside = "!!document.activeElement.closest('dialog[open]')"
+    if not page.evaluate(inside):
+        failures.append("focus does not move into an open <dialog>")
+    outside = 0
+    for _ in range(40):
+        page.keyboard.press("Tab")
+        outside += not page.evaluate(inside + " || document.activeElement === document.body")
+    if outside:
+        failures.append("Tab leaves the open document")
+    close = page.locator("#modalClose")
+    box = close.bounding_box() if close.is_visible() else None
+    if not box or box["y"] < 0 or box["y"] + box["height"] > 956:
+        failures.append("the close button is not on the screen")
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(200)
+    if page.evaluate("!!document.querySelector('dialog[open]') || !!document.querySelector('.modal-backdrop.open')"):
+        failures.append("Escape does not close the document")
+    if not page.evaluate("document.activeElement && document.activeElement.classList.contains('doc-open')"):
+        failures.append("the focus does not return to the button that opened it")
+    if page.evaluate("document.body.style.overflow"):
+        failures.append("the page stays unscrollable after closing")
+    context.close()
+    return failures
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("names", nargs="*")
