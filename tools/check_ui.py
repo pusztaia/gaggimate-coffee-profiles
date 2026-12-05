@@ -387,6 +387,40 @@ def check_header_widths(browser, base):
     return failures
 
 
+def sample_shot() -> dict:
+    """A small made-up shot in the shape gaggimate_shots_to_json.py writes."""
+    samples = [{"sample_index": i, "time_s": i / 2, "pressure_bar": min(9.0, i / 3), "target_pressure_bar": 9.0,
+                "pump_flow_ml_s": 2.0, "target_flow_ml_s": 2.5, "puck_flow_ml_s": 1.6, "scale_flow_ml_s": 1.5,
+                "scale_weight_g": i * 0.6, "estimated_weight_g": i * 0.5, "temperature_c": 93.2,
+                "target_temperature_c": 94.0, "system_info": {"currently_volumetric": i > 30,
+                "bluetooth_scale_connected": True}} for i in range(60)]
+    return {"shot": {"id": 7, "profile_name": "Impresso Burundi Mubuga Scale V4 Fruity", "profile_id": "abc123def456",
+                     "duration_s": 29.5, "final_weight_g": 36.4, "brew_delay_ms": 800, "sample_count_parsed": 60,
+                     "final_exit_reason_name": "volumetric", "timestamp_iso_utc": "2026-12-01T07:00:00Z"},
+            "index_entry": {"rating": 4}, "format": {"sample_interval_ms": 500}, "samples": samples,
+            "phase_transitions": [{"time_s": 0, "phase_name": "Fruit Wetting", "transition_reason_name": "none"},
+                                  {"time_s": 8, "phase_name": "Juicy Extraction", "transition_reason_name": "time"}]}
+
+
+@behaviour("shot-load")
+def check_shot_load(browser, base):
+    failures = []
+    shot = {"name": "shot-7.json", "mimeType": "application/json", "buffer": json.dumps(sample_shot()).encode()}
+    for size in SIZES:
+        for theme in ("dark", "light"):
+            context, page, errors = new_page(browser, base, size, theme)
+            open_page(page, base + pages()["shot-viewer"])
+            page.set_input_files("#fileInput", [shot])
+            page.wait_for_selector("table.stats-table")
+            for view in ("standard", "system"):
+                page.select_option("#tableViewSelect", view)
+                page.wait_for_timeout(500)
+                failures += [f"{size} {theme} {view}: {what}" for what in page.evaluate(METRICS, SIZES[size][2])]
+            failures += errors
+            context.close()
+    return failures
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("names", nargs="*")
