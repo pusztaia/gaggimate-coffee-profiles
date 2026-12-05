@@ -16,9 +16,10 @@
 .field-group{margin-bottom:1.2rem}
 .field-group label.title{display:block;font-weight:600;font-size:.85rem;margin-bottom:.5rem}
 .option-row{display:flex;flex-wrap:wrap;gap:.45rem}
-.option-row label{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:.5rem .85rem;font-size:.84rem;cursor:pointer}
+.option-row label{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:.5rem .85rem;font-size:.84rem;cursor:pointer}
 .option-row input{margin-right:.4rem;accent-color:var(--accent)}
 .optional-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.5rem}
+.optional-row label{display:grid;gap:.3rem;font-weight:600;font-size:.85rem}
 .optional-row input{width:100%;border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:var(--gm-radius-control);padding:.5rem .65rem}
 .result{margin-top:2rem}
 .result h2{font-size:1.2rem;margin:0 0 .8rem}
@@ -33,7 +34,8 @@
 .reasoning-list li{margin-bottom:.45rem;color:var(--text)}
 .alternative-box{border:1px solid var(--line);background:var(--surface2);border-radius:var(--radius-md);padding:.9rem 1rem;margin-top:1rem}
 .disclaimer{color:var(--muted);font-size:.78rem;margin-top:1rem;font-style:italic}
-@media(max-width:480px){.recipe-grid{grid-template-columns:1fr 1fr}.optional-row{grid-template-columns:1fr}}
+@media(max-width:760px){.optional-row{grid-template-columns:minmax(0,1fr)}}
+@media(pointer:coarse){.option-row label,.optional-row input{min-height:44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="assets/css/app.css">
@@ -98,8 +100,8 @@
         <label><input type="radio" name="origin" value="other">Egyéb / nem tudom</label>
       </div>
       <div class="optional-row">
-        <input type="text" id="altitude" placeholder="Magasság (opcionális, m)">
-        <input type="text" id="variety" placeholder="Fajta (opcionális)">
+        <label for="altitude">Magasság (opcionális, m)<input type="text" id="altitude" inputmode="numeric"></label>
+        <label for="variety">Fajta (opcionális)<input type="text" id="variety"></label>
       </div>
     </div>
     <button type="submit" class="btn primary">Javaslat kérése</button>

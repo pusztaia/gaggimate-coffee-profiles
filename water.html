@@ -47,7 +47,7 @@ ol.steps li{margin-bottom:.4rem}
 ul.plain{margin:.4rem 0 0;padding-left:1.1rem}
 .sources{font-size:.8rem;color:var(--muted)}
 .sources a{word-break:break-word}
-@media(max-width:620px){.calc-grid{grid-template-columns:1fr 1fr}.calc-grid label:first-child{grid-column:1/-1}}
+@media(max-width:760px){.calc-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="assets/css/app.css">
@@ -65,7 +65,7 @@ ul.plain{margin:.4rem 0 0;padding-left:1.1rem}
 <main class="container">
   <h1 data-i18n="title">Kávévíz</h1>
   <p class="lead" data-i18n="lead">Reprodukálható vízprofilok desztillált vízből, Epsom-sóval (MgSO4·7H2O) és szódabikarbónával (NaHCO3). Az Epsom-só adja a GH-t (összkeménység), a szódabikarbóna a KH-t (alkalinitás) — a többi változót (őrlés, hozam, hőmérséklet) előbb állítsd be.</p>
-  <div class="notice" data-i18n-html="notice"></div>
+  <p class="notice" data-i18n-html="notice"></p>
 
   <h2 data-i18n="recipesTitle">Vízreceptek (5 L)</h2>
   <div class="recipe-cards" id="recipeCards"></div>

@@ -371,6 +371,22 @@ def check_compare_brew(browser, base):
     return failures
 
 
+@behaviour("header-widths")
+def check_header_widths(browser, base):
+    failures = []
+    for key in ("index", "water"):  # water has the most buttons in its header
+        context, page, errors = new_page(browser, base)
+        open_page(page, base + pages()[key])
+        for width in (320, 360, 761, 1101, 1180, 1280):
+            page.set_viewport_size({"width": width, "height": 800})
+            page.wait_for_timeout(150)
+            over = page.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
+            if over > 0:
+                failures.append(f"{key} at {width}px: {over}px wider than the screen")
+        context.close()
+    return failures
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("names", nargs="*")

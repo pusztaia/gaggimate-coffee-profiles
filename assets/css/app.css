@@ -52,6 +52,9 @@ img{display:block;max-width:100%}
 .site-menu-links a[aria-current="page"]{color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
 @media(max-width:1100px){.site-nav{display:none}.site-menu-btn{display:inline-grid!important}.site-nav+.topbar-end,.topbar-end{margin-left:auto}}
 @media(min-width:1101px){.site-nav+.topbar-end{margin-left:8px}}
+/* the seven links, the buttons and the full brand do not fit side by side under 1280px */
+@media(min-width:1101px) and (max-width:1279px){.brand-name span{display:none}.site-nav a{padding:0 8px}.site-nav a[aria-current="page"]::after{left:8px;right:8px}}
+@media(max-width:380px){.brand-name span{display:none}}
 @media(max-width:760px){.site-menu-btn{display:none!important}}  /* the bottom bar has it */
 
 /* Page head */
