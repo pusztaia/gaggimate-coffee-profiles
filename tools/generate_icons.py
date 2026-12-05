@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generate the PWA app icons under assets/icons/ from a simple drawn
-coffee-cup glyph, matching the brand accent color used across index.html
-(--accent: #7d1d2f) and its brand-mark SVG. Run manually after changing the
-brand color; output is checked into git like any other static asset.
+coffee-cup glyph: the dark theme's accent (#5fbf93) on its background
+(#17110d), like the brand mark in the header. Run manually after changing the
+brand colors; output is checked into git like any other static asset.
 
 Usage: python3 tools/generate_icons.py
 """
@@ -12,8 +12,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-ACCENT = (125, 29, 47, 255)  # #7d1d2f
-WHITE = (255, 255, 255, 255)
+GROUND = (23, 17, 13, 255)  # #17110d
+CUP = (95, 191, 147, 255)  # #5fbf93
 OUT_DIR = Path(__file__).resolve().parent.parent / "assets" / "icons"
 
 
@@ -41,13 +41,13 @@ def make_icon(size: int, maskable: bool) -> Image.Image:
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     if maskable:
-        draw.rectangle([0, 0, size, size], fill=ACCENT)
+        draw.rectangle([0, 0, size, size], fill=GROUND)
         safe_margin = size * 0.18
     else:
         radius = size * 0.22
-        draw.rounded_rectangle([0, 0, size, size], radius=radius, fill=ACCENT)
+        draw.rounded_rectangle([0, 0, size, size], radius=radius, fill=GROUND)
         safe_margin = size * 0.14
-    draw_cup(draw, (safe_margin, safe_margin, size - safe_margin, size - safe_margin), WHITE)
+    draw_cup(draw, (safe_margin, safe_margin, size - safe_margin, size - safe_margin), CUP)
     return img
 
 

@@ -2,6 +2,25 @@
 
 ---
 
+## Új, reszponzív megjelenés (2026-12-05)
+
+### Changed
+
+- **Minden oldal** a BenchMate arculatát követi: Espresso (sötét) és Porcelain (világos) téma, Figtree és Newsreader betűk. A téma alapból a rendszerbeállítást követi, a fejlécben választható.
+- **Navigáció:** asztali gépen felső linkek, táblagépen Menü, telefonon alsó sáv.
+- **Telefon és táblagép:** nincs oldalirányú görgetés, legalább 44 px-es érintési célok; a profiloldal egyszerre egy verzió értékeit mutatja; a Brew mode fekvő telefonon kéthasábos; a Shot Viewer fázistáblája keskeny kijelzőn egymás alá rendezett sorokra vált.
+- Az arányok mindenhol tizedesvesszővel jelennek meg (1:2,3). A PWA ikonok új színt kaptak.
+
+### Fixed
+
+- A „nem sikerült betölteni a profil JSON-t” hibaüzenet a profiloldalon azonnal eltűnt.
+- A Markdown-ablak bezárás után visszaadja a fókuszt.
+- A Brew mode-ban a nagyítás nincs letiltva.
+
+### Added
+
+- **`tools/check_ui.py`** – böngészős ellenőrzés minden oldalra (méretek, témák, kontraszt, érintési célok).
+
 ## Shot Log Viewer (2026-08-10)
 
 ### Added

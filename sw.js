@@ -1,8 +1,8 @@
 "use strict";
 /* Bump both names whenever SHELL_ASSETS or the fetch strategy changes, so the
  * activate handler cleanly drops the previous version's caches. */
-const SHELL_CACHE = "gm-shell-v22";
-const DATA_CACHE = "gm-data-v22";
+const SHELL_CACHE = "gm-shell-v23";
+const DATA_CACHE = "gm-data-v23";
 
 const SHELL_ASSETS = [
   "./",

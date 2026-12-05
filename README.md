@@ -158,7 +158,7 @@ cp tools/git-hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-c
 | [`schema/`](schema/) | profil- és shot-séma, GaggiMate WebSocket API |
 | [`shot-logs/`](shot-logs/) | shot logok letöltése és megjelenítése |
 | [`templates/`](templates/) | sablonok új kávé dokumentálásához |
-| [`tools/`](tools/) | katalógus, ellenőrzés, kézi PNG-renderelő |
+| [`tools/`](tools/) | katalógus, ellenőrzés (`validate_repo.py`, böngészőben `check_ui.py`), kézi PNG-renderelő |
 | [`development/`](development/) | fejlesztési tervek és specifikációk |
 
 ## Dokumentumok
@@ -188,7 +188,7 @@ Miért ez a licenc: a profil-séma és a gép protokolljának leírása (`schema
 |---|---|
 | `schema/profile.json`, `schema/shot_history.json`, `schema/shot_notes.json`, `schema/websocket-api.yaml` | A GaggiMate firmware formátumai alapján, annak forráshivatkozásaival; CC BY-NC-SA 4.0 |
 | `shot-logs/gaggimate_shots_to_json.py` | A firmware `.slog` formátuma (`src/display/models/shot_log_format.h`) alapján |
-| `assets/fonts/` (Barlow, Barlow Condensed) | SIL Open Font License 1.1, lásd [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt) |
+| `assets/fonts/` (Figtree, Newsreader) | SIL Open Font License 1.1, lásd [`LICENSE-Figtree.txt`](assets/fonts/LICENSE-Figtree.txt) és [`LICENSE-Newsreader.txt`](assets/fonts/LICENSE-Newsreader.txt) |
 | Profilok, receptek, tudásbázis, oldal | Saját munka, CC BY-NC-SA 4.0 |
 
 ---

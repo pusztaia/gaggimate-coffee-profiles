@@ -443,15 +443,15 @@ def main() -> int:
         browser = playwright.chromium.launch()
         for size in SIZES:
             for theme in THEMES:
-                context, page, errors = new_page(browser, base, size, theme)
                 for key, path in selected.items():
-                    errors.clear()
+                    # a context per page: a full-page screenshot ends the touch emulation of its context
+                    context, page, errors = new_page(browser, base, size, theme)
                     open_page(page, base + path)
                     found = page.evaluate(METRICS, SIZES[size][2]) + errors
                     failures += [f"{key} {size} {theme}: {what}" for what in found]
                     if args.shots:
                         page.screenshot(path=str(args.shots / f"{key}-{size}-{theme}.png"), full_page=True)
-                context.close()
+                    context.close()
         for key, function in behaviours.items():
             failures += [f"{key}: {what}" for what in function(browser, base)]
         browser.close()
