@@ -164,6 +164,8 @@ def check_shell(browser, base):
     context, page, errors = new_page(browser, base, "phone")
     for key in ("index", "water", "brew"):
         open_page(page, base + pages()[key])
+        if page.is_visible(".site-menu-btn"):
+            failures.append(f"{key} phone: the header repeats the Menu button of the bottom bar")
         labels = page.evaluate("[...document.querySelectorAll('.site-tabs a, .site-tabs button')].filter(e=>e.offsetHeight).map(e=>e.textContent.trim())")
         if labels != ["Katalógus", "Kereső", "Összehasonlítás", "Tudásbázis", "Menü"]:
             failures.append(f"{key} phone bottom bar: {labels}")
@@ -228,6 +230,47 @@ def check_markdown_dialog(browser, base):
         failures.append("the focus does not return to the button that opened it")
     if page.evaluate("document.body.style.overflow"):
         failures.append("the page stays unscrollable after closing")
+    context.close()
+    return failures
+
+
+@behaviour("index-cards")
+def check_catalogue(browser, base):
+    failures = []
+    context, page, errors = new_page(browser, base, "phone")
+    page.route("**/profiles/burundi-mubuga/*.json", lambda route: route.fulfill(status=404, body="no"))
+    open_page(page, base + "index.html")
+    if not page.is_visible(".profile-card .mini-chart"):
+        failures.append("the mini chart is not visible on a card")
+    broken = page.locator('.profile-card[data-id="burundi-mubuga"] .chart-fallback')
+    if not (broken.count() and "nem tölthető be" in broken.inner_text()):
+        failures.append("a profile that fails to load does not say so on its card")
+    if page.is_visible("#sortSelect") or page.is_visible(".filter[data-filter=scale]"):
+        failures.append("phone: the filters are not folded")
+    toggle = page.locator("#filtersToggle")
+    if not toggle.is_visible():
+        failures.append("phone: no Szűrők button")
+    else:
+        toggle.click()
+        if not page.is_visible("#sortSelect") or toggle.get_attribute("aria-expanded") != "true":
+            failures.append("phone: the Szűrők button does not open the filters")
+        page.click(".filter[data-filter=scale]")
+        if "(1)" not in toggle.inner_text():
+            failures.append(f"phone: no active filter count: {toggle.inner_text()!r}")
+        open_page(page, page.url)
+        if "type=scale" not in page.url or "(1)" not in page.locator("#filtersToggle").inner_text():
+            failures.append("phone: a filter in the URL is not shown after reload")
+    context.close()
+    context, page, errors = new_page(browser, base)
+    open_page(page, base + "index.html")
+    if not page.is_visible("#sortSelect") or page.is_visible("#filtersToggle"):
+        failures.append("desktop: the filters must be open, without the button")
+    columns = page.evaluate("new Set([...document.querySelectorAll('.profile-card')].map(c=>c.offsetLeft)).size")
+    if columns != 3:
+        failures.append(f"desktop 1280: {columns} card columns, want 3")
+    wrapped = page.evaluate("[...document.querySelectorAll('.card-stat strong')].filter(e=>e.offsetHeight>34).map(e=>e.textContent)")
+    if wrapped:
+        failures.append(f"desktop: a card value breaks into two lines: {wrapped[:3]}")
     context.close()
     return failures
 

@@ -35,8 +35,9 @@
     <div class="eyebrow">Gaggia Classic Pro · GaggiMate Pro · BOOKOO Scale</div>
     <h1>GaggiMate <span>kávéprofilok</span></h1>
     <p class="lead">Találd meg a kávédhoz tartozó profilt, válassz Scale vagy Manual verziót, majd nyisd meg vagy töltsd le a JSON-t.</p>
-    <div class="toolbar">
-      <div class="field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input class="search" id="searchInput" type="search" placeholder="Keresés név, eredet, feldolgozás vagy ízjegy alapján…" autocomplete="off"></div>
+    <div class="toolbar catalog-toolbar">
+      <div class="field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input class="search" id="searchInput" type="search" aria-label="Profilok keresése" placeholder="Keresés név, eredet, feldolgozás vagy ízjegy alapján…" autocomplete="off"></div>
+      <button class="btn filters-toggle" id="filtersToggle" type="button" aria-expanded="false">Szűrők</button>
       <select class="select" id="processSelect" aria-label="Feldolgozás szűrése"><option value="">Minden feldolgozás</option></select>
       <select class="select" id="sortSelect" aria-label="Rendezés"><option value="featured">Kiemeltek előre</option><option value="title">Név szerint</option><option value="origin">Eredet szerint</option><option value="temperature">Hőmérséklet szerint</option></select>
     </div>
@@ -167,8 +168,9 @@ function activeFilterCount(){
   return (state.filter!=="all"?1:0)+(state.query.trim()?1:0)+(state.process?1:0)+state.taste.size;
 }
 function updateClearButton(){
-  const btn=$("#clearFilters");
-  btn.hidden=activeFilterCount()===0;
+  $("#clearFilters").hidden=activeFilterCount()===0;
+  const folded=(state.filter!=="all"?1:0)+(state.process?1:0)+state.taste.size;  // what the phone's button hides
+  $("#filtersToggle").textContent=folded?`Szűrők (${folded})`:"Szűrők";
 }
 function clearFilters(){
   state.filter="all";state.query="";state.process="";state.taste.clear();
@@ -301,7 +303,7 @@ function cardHTML(entry){
     <div class="card-top">
       <div class="card-kicker"><span>${esc(entry.process||"profil")}</span><span class="kind">${esc(kindLabel(variant))}</span></div>
       <h3>${esc(entry.title)}</h3><div class="subtitle">${esc(entry.subtitle||"")}</div><div class="origin">${esc(entry.origin||"")}</div>
-      <div class="pills"><span class="pill process">${esc(entry.process||"profil")}</span>${(entry.notes||[]).map(n=>`<span class="pill">${esc(n)}</span>`).join("")}</div>
+      <div class="pills">${(entry.notes||[]).map(n=>`<span class="pill">${esc(n)}</span>`).join("")}</div>
       <div class="variant-row"><label for="variant-${esc(entry.id)}">Profil</label><select id="variant-${esc(entry.id)}" class="variant-select" data-variant-select="${esc(entry.id)}">${entry.variants.map(v=>`<option value="${esc(v.id)}"${v.id===variant.id?" selected":""}>${esc(v.label)}</option>`).join("")}</select></div>
     </div>
     <div class="card-stats">
@@ -310,9 +312,9 @@ function cardHTML(entry){
       <div class="card-stat"><strong data-stat="temp">${esc(stats.temp)}</strong><span>Hőmérséklet</span></div>
       <div class="card-stat"><strong data-stat="time">${esc(stats.time)}</strong><span>Max idő</span></div>
     </div>
-    <details class="card-details">
-      <summary>Profil részletei</summary>
-      <div class="chart-box"><div class="chart-host" data-chart="${esc(entry.id)}"><div class="chart-fallback">A profilgrafikon betöltése…</div></div><div class="chart-legend"><span class="p"><i></i>Nyomás (bar)</span><span class="f"><i></i>Flow (ml/s)</span><span class="t"><i></i>Hőmérséklet (°C)</span></div></div>
+    <div class="chart-box"><div class="chart-host" data-chart="${esc(entry.id)}"><div class="chart-fallback">A profilgrafikon betöltése…</div></div><div class="chart-legend"><span class="p"><i></i>Nyomás (bar)</span><span class="f"><i></i>Flow (ml/s)</span><span class="t"><i></i>Hőmérséklet (°C)</span></div></div>
+      <details class="card-details">
+      <summary>Fázisok</summary>
       <div class="phase-list" data-phases="${esc(entry.id)}">${phasesHTML(entry._profile)}</div>
     </details>
     <div class="card-actions">
@@ -470,20 +472,6 @@ function resolveRelativePath(base,rel){
   return stack.join("/");
 }
 
-// "Profil részletei" opens and closes together with the card(s) next to it in the same grid row,
-// so the row's cards keep the same height. "toggle" doesn't bubble, hence the capture listener.
-// A neighbour's own toggle event finds this card already in the same state, so it doesn't loop.
-document.addEventListener("toggle",event=>{
-  const details=event.target;
-  if(!details.matches?.(".card-details"))return;
-  const card=details.closest(".profile-card");if(!card)return;
-  const top=card.offsetTop;
-  $$(".profile-card",card.parentElement).forEach(other=>{
-    if(other===card||other.offsetTop!==top)return;
-    const otherDetails=$(".card-details",other);
-    if(otherDetails&&otherDetails.open!==details.open)otherDetails.open=details.open;
-  });
-},true);
 document.addEventListener("change",event=>{
   const select=event.target.closest("[data-variant-select]");if(select)selectVariant(select.dataset.variantSelect,select.value);
 });
@@ -496,6 +484,10 @@ document.addEventListener("click",event=>{
 $("#searchInput").addEventListener("input",event=>{state.query=event.target.value;renderProfiles();syncURL();});
 $("#processSelect").addEventListener("change",event=>{state.process=event.target.value;renderProfiles();syncURL();});
 $("#sortSelect").addEventListener("change",event=>{state.sort=event.target.value;renderProfiles();syncURL();});
+$("#filtersToggle").addEventListener("click",event=>{
+  const open=$(".hero-inner").classList.toggle("filters-open");
+  event.currentTarget.setAttribute("aria-expanded",String(open));
+});
 $("#tasteToggle").addEventListener("click",()=>setTasteExpanded($("#tasteRow").hidden));
 if(location.protocol==="file:"){$("#catalogStatus").className="status error";$("#catalogStatus").innerHTML="<strong>Helyi fájl mód észlelve.</strong><br>A böngésző a kapcsolódó JSON/Markdown fájlokat valószínűleg nem engedi betölteni. Indíts helyi szervert: <code>python -m http.server 8000</code>.";}
 loadCatalog();
