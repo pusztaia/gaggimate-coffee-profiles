@@ -65,7 +65,7 @@
 
   const button=(attributes,html)=>element("button",{type:"button","aria-haspopup":"dialog","aria-expanded":"false",...attributes},html);
   const nav=element("nav",{class:"site-nav","aria-label":"Fő navigáció"},LINKS.map(l=>link(l,l.label)).join(""));
-  (inner.querySelector(".home-link")||inner.querySelector(".brand")).after(nav);  // brew keeps its back link beside the brand
+  inner.querySelector(".brand").after(nav);
 
   let end=inner.querySelector(".topbar-end");
   if(!end){end=element("div",{class:"topbar-end"},"");inner.append(end);}

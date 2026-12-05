@@ -31,6 +31,7 @@ function kindLabel(variant){
 }
 
 function formatNumber(value,digits=1){const n=Number(value);return Number.isFinite(n)?n.toLocaleString("hu-HU",{maximumFractionDigits:digits}):"—";}
+function formatRatio(ratio){return `1:${formatNumber(ratio,2)}`;}
 function resolveTemperature(phase,root){const value=Number(phase?.temperature||0);return value===0?Number(root||0):value;}
 function totalDuration(profile){return (profile?.phases||[]).reduce((sum,p)=>sum+Math.max(0,Number(p.duration)||0),0);}
 function lastWeightTarget(profile){let result=null;(profile?.phases||[]).forEach(p=>(p.targets||[]).forEach(t=>{if(t?.type==="volumetric"&&Number(t.value)>0)result=Number(t.value);}));return result;}

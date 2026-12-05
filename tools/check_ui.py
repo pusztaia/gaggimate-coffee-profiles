@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import functools
 import json
+import re
 import sys
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -318,6 +319,54 @@ def check_profile(browser, base):
         open_page(page, base + "profile.html" + query)
         if not (page.locator("main h1:visible").count() == 1 and page.locator("main a.btn[href='index.html']:visible").count()):
             failures.append(f"profile.html{query}: no heading with a way back to the catalogue")
+    context.close()
+    return failures
+
+
+@behaviour("compare-brew")
+def check_compare_brew(browser, base):
+    failures = []
+    box = lambda page, selector: page.locator(selector).first.bounding_box()
+    for size in ("ipad", "phone"):
+        context, page, errors = new_page(browser, base, size)
+        open_page(page, base + pages()["compare"])
+        ratio = page.evaluate("[...document.querySelectorAll('#paramsBody tr')].find(r=>r.cells[0].textContent==='Arány')"
+                              ".innerText")
+        if re.search(r"1:\d+\.\d", ratio) or "1:" not in ratio:
+            failures.append(f"compare: ratio written as {ratio!r}, want a decimal comma")
+        a, b = box(page, ".picker:nth-child(1)"), box(page, ".picker:nth-child(2)")
+        if (abs(a["y"] - b["y"]) < 2) != (size == "ipad"):
+            failures.append(f"compare {size}: pickers {'not ' if size == 'ipad' else ''}side by side")
+        if size == "phone":
+            label, va, vb = (box(page, f"#paramsBody tr:first-child td:nth-child({n})") for n in (1, 2, 3))
+            if not (label["y"] + label["height"] <= va["y"] + 1 and abs(va["y"] - vb["y"]) < 2):
+                failures.append("compare phone: the row label is not on its own line above the two values")
+        failures += errors
+        context.close()
+
+    for size in ("phone", "phone-land"):
+        context, page, errors = new_page(browser, base, size)
+        open_page(page, base + pages()["brew"])
+        ratio = page.inner_text("#ratioVal")
+        if not re.fullmatch(r"1:\d+(,\d+)?", ratio):
+            failures.append(f"brew: ratio written as {ratio!r}, want a decimal comma")
+        if page.locator("h1#coffeeName:visible").count() != 1:
+            failures.append("brew: the coffee name is not the page heading")
+        back = page.locator("#backLink")
+        if not back.is_visible() or back.evaluate("e=>getComputedStyle(e).borderTopWidth") == "0px":
+            failures.append(f"brew {size}: no visible framed back button")
+        if size == "phone-land":
+            figures, checklist = box(page, ".dose-flow"), box(page, "#checklistCard")
+            if checklist["x"] < figures["x"] + figures["width"]:
+                failures.append("brew phone-land: figures and checklist are not in two columns")
+        failures += errors
+        context.close()
+
+    context, page, errors = new_page(browser, base, "phone")
+    for query in ("", "?id=nincs-ilyen"):
+        open_page(page, base + "brew.html" + query)
+        if not (page.locator("main h1:visible").count() == 1 and page.locator("main a.btn[href='index.html']:visible").count()):
+            failures.append(f"brew.html{query}: no heading with a way back to the catalogue")
     context.close()
     return failures
 

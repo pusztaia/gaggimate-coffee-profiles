@@ -23,8 +23,6 @@ img{display:block;max-width:100%}
 .brand-mark{display:grid;place-items:center;flex:0 0 auto}
 .brand-name{font-family:var(--gm-font-display);font-weight:600;font-size:21px;line-height:1;white-space:nowrap}
 .brand-name span{color:var(--muted);font-weight:500}
-.home-link{display:inline-flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;font-weight:600}
-.home-link:hover{color:var(--text)}
 .topbar-end{margin-left:auto;display:flex;align-items:center;gap:8px}
 .icon-btn{min-width:38px;height:38px;display:inline-grid;place-items:center;padding:0 10px;border-radius:var(--gm-radius-control);border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-weight:600;transition:color .15s ease,border-color .15s ease}
 .icon-btn:hover{color:var(--text);border-color:var(--line-strong)}
@@ -202,10 +200,10 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 
 /* Touch: at least 44px for every control */
 @media(pointer:coarse){
-  .btn,.filter,.taste-toggle,select,input[type="text"],input[type="number"],input[type="search"],.search,.select,.variant-select,.home-link,.brand,summary{min-height:44px}
+  .btn,.filter,.taste-toggle,select,input[type="text"],input[type="number"],input[type="search"],.search,.select,.variant-select,.brand,summary{min-height:44px}
   .icon-btn{min-width:44px;height:44px}
-  .btn,.filter,.home-link,.brand{min-width:44px}
-  .home-link,.brand,summary{display:flex;align-items:center}
+  .btn,.filter,.brand{min-width:44px}
+  .brand,summary{display:flex;align-items:center}
   .md-toc a,.modal-body li>a:only-child{display:flex;align-items:center;min-height:44px}
 }
 @media print{.topbar,.toolbar,.filter-row,.card-actions,.docs-grid,#knowledgeGroups,.modular,.modal,.site-menu,.site-tabs{display:none!important}body{background:#fff}.profile-card,.setup-card{break-inside:avoid}.profile-grid{grid-template-columns:1fr 1fr}}

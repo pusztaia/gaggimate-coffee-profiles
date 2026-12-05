@@ -31,7 +31,14 @@ th{color:var(--muted);font-size:.75rem;}
 td.diff{font-weight:600;color:var(--accent)}
 .summary-list{margin:0;padding-left:1.2rem;color:var(--text)}
 .summary-list li{margin-bottom:.4rem}
-@media(max-width:720px){.picker-row{grid-template-columns:1fr}table{font-size:.8rem}}
+@media(max-width:760px){
+  .picker-row{grid-template-columns:minmax(0,1fr)}
+  table,thead,tbody{display:block}
+  thead tr,tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;border-bottom:1px solid var(--line)}
+  th,td{border:0;min-width:0;overflow-wrap:anywhere;padding:.45rem 0}
+  thead th:first-child{display:none}
+  tbody td:first-child{grid-column:1/-1;color:var(--muted);padding-bottom:0}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="assets/css/app.css">
@@ -170,7 +177,7 @@ function renderParams(a,b){
   const rows=[
     ["Dózis",s=>s.entry.dose?`${formatNumber(s.entry.dose)} g`:"—"],
     ["Hozam / stop",s=>{const t=lastWeightTarget(s.profile);return t?`${formatNumber(t)} g`:(s.entry.yield||"—");}],
-    ["Arány",s=>{const r=ratioOf(s);return r?`1:${r.toFixed(2)}`:"—";}],
+    ["Arány",s=>{const r=ratioOf(s);return r?formatRatio(r):"—";}],
     ["Hőmérséklet",s=>Number.isFinite(Number(s.profile.temperature))?`${formatNumber(s.profile.temperature)} °C`:"—"],
     ["Teljes idő (max)",s=>`${formatNumber(totalDuration(s.profile),0)} s`],
     ["Csúcsnyomás",s=>`${formatNumber(peakPressure(s.profile))} bar`],

@@ -2,7 +2,7 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#17110d">
 <meta name="description" content="GaggiMate Brew Mode – nagyméretű, gép melletti kivonat recept és profil adatokból.">
 <title>Brew mode</title>
@@ -13,14 +13,15 @@
 <!-- the theme before the first paint (see assets/js/site-shell.js) -->
 <script>(function(){var m;try{m=localStorage.getItem("gm-theme");if(!m){m=localStorage.getItem("gaggimate-theme");if(m){localStorage.setItem("gm-theme",m);localStorage.removeItem("gaggimate-theme");}}}catch(e){}if(m!=="light"&&m!=="dark")m=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=m;})();</script>
 <style>
+.brew-back{display:flex;width:max-content;margin-bottom:.4rem}
 .coffee-name{font-family:var(--gm-font-display);font-size:clamp(1.9rem,8vw,2.6rem);font-weight:600;line-height:1.05;margin:.8rem 0 .2rem;}
 .coffee-sub{color:var(--muted);font-weight:700;margin:0 0 1.4rem}
 .dose-flow{display:flex;align-items:center;justify-content:center;gap:1rem;font-family:var(--gm-font-display);font-size:clamp(2.6rem,13vw,4rem);font-weight:600;line-height:1}
 .dose-flow .arrow{font-size:.5em;color:var(--accent)}
-.ratio{color:var(--gold);font-weight:600;font-size:1.3rem;margin:.5rem 0 1.3rem}
+.ratio{font-family:var(--gm-font-display);color:var(--gold);font-weight:600;font-size:1.3rem;margin:.5rem 0 1.3rem}
 .stat-row{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-bottom:1.6rem}
 .stat-chip{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:.9rem 1.2rem;min-width:110px}
-.stat-chip strong{display:block;font-size:1.4rem}
+.stat-chip strong{display:block;font-family:var(--gm-font-display);font-size:1.6rem}
 .stat-chip span{display:block;color:var(--muted);font-size:.75rem;margin-top:.2rem}
 .grinder-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-xl);padding:1.1rem;margin-bottom:1.6rem;font-size:1.15rem;font-weight:600}
 .grinder-card span{display:block;color:var(--muted);font-size:.78rem;font-weight:700;margin-bottom:.3rem}
@@ -28,6 +29,7 @@
 .phase-timeline h2{font-size:.85rem;color:var(--muted);margin:0 0 .8rem}
 .phase-timeline ol{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
 .phase-timeline li{display:flex;justify-content:space-between;gap:.8rem;font-size:1.05rem;font-weight:700}
+.phase-timeline li strong{font-weight:600}
 .phase-timeline li span{color:var(--muted);font-weight:700;font-size:.92rem}
 .checklist{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-xl);padding:1.1rem 1.2rem;margin-bottom:1.6rem}
 .checklist h2{font-size:.85rem;color:var(--muted);margin:0 0 .7rem}
@@ -38,18 +40,21 @@
 .btn-big{display:block;width:100%;border:1px solid var(--line);background:var(--surface2);color:var(--text);text-decoration:none;border-radius:var(--gm-radius-control);padding:1rem;font-weight:600;font-size:1.05rem;cursor:pointer}
 .btn-big.primary{background:var(--accent);border-color:transparent;color:var(--on-accent)}
 .wake-note{color:var(--muted);font-size:.75rem;margin-top:1rem}
-@media(orientation:landscape) and (max-height:500px){.container{max-width:760px}.dose-flow{font-size:clamp(1.8rem,7vw,2.6rem)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="assets/css/app.css">
 <style>/* brew mode is a phone-sized view used at the machine: keep its narrow centred column */
-main.container.brew-container{max-width:520px;padding-top:1.2rem;text-align:center}</style>
+main.container.brew-container{max-width:520px;padding-top:1.2rem;text-align:center}
+@media(orientation:landscape) and (max-height:500px){
+  main.container.brew-container{max-width:940px}
+  .brew-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+  .dose-flow{font-size:clamp(1.8rem,7vw,2.6rem)}
+}</style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html" aria-label="GaggiMate Coffee Profiles – katalógus"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h12v3.5a5.5 5.5 0 0 1-5.5 5.5h-1a5.5 5.5 0 0 1-5.5-5.5Z"/><path d="M16.5 11h1.25a2.5 2.5 0 0 1 0 5H16"/><path d="M3.5 21.5h15"/><path d="M8.5 3c-.8 1 .8 2 0 3.5M12.5 3c-.8 1 .8 2 0 3.5"/></svg><span class="brand-name">Coffee Profiles <span>GaggiMate</span></span></a>
-    <a class="home-link" id="backLink" href="index.html">← Profil</a>
     <div class="topbar-end">
     </div>
   </div>
@@ -58,7 +63,10 @@ main.container.brew-container{max-width:520px;padding-top:1.2rem;text-align:cent
 <main class="container brew-container">
   <div id="status" class="status">Betöltés…</div>
   <div id="brewBody" hidden>
-    <div class="coffee-name" id="coffeeName"></div>
+    <a class="btn brew-back" id="backLink" href="index.html">← Profil</a>
+    <div class="brew-grid">
+    <div>
+    <h1 class="coffee-name" id="coffeeName"></h1>
     <p class="coffee-sub" id="coffeeSub"></p>
 
     <div class="dose-flow"><span id="doseVal">—</span><span class="arrow">↓</span><span id="yieldVal">—</span></div>
@@ -74,6 +82,8 @@ main.container.brew-container{max-width:520px;padding-top:1.2rem;text-align:cent
       <div id="grinderVal">—</div>
     </div>
 
+    </div>
+    <div>
     <div class="phase-timeline">
       <h2>Várható profil</h2>
       <ol id="phaseTimeline"></ol>
@@ -89,6 +99,8 @@ main.container.brew-container{max-width:520px;padding-top:1.2rem;text-align:cent
       <a class="btn-big" id="exitLink" href="index.html">Kilépés a teljes profilhoz</a>
     </div>
     <p class="wake-note" id="wakeNote"></p>
+    </div>
+    </div>
   </div>
 </main>
 <script src="assets/js/profile-common.js"></script>
@@ -124,11 +136,16 @@ function renderChecklist(id){
   });
 }
 
+function loadFailed(title,detail){
+  const status=$("#status");
+  status.className="load-failed";
+  status.innerHTML=`<h1>${esc(title)}</h1><p class="status error">${esc(detail)}</p><a class="btn primary" href="index.html">Vissza a katalógushoz</a>`;
+}
 async function init(){
   const params=new URLSearchParams(location.search);
   const id=params.get("id");
   const status=$("#status");
-  if(!id){status.className="status error";status.textContent="Hiányzó profil-azonosító (?id=...).";return;}
+  if(!id){loadFailed("Nincs kiválasztott profil","Hiányzó profil-azonosító (?id=...).");return;}
   try{
     const catalog=await fetchJSON("profiles/catalog.json");
     const entry=(catalog.profiles||[]).find(p=>p.id===id);
@@ -146,7 +163,7 @@ async function init(){
     $("#yieldVal").textContent=yieldText;
     const yieldNum=target||parseFloat(String(entry.yield||"").replace(",","."));
     if(entry.dose&&Number.isFinite(yieldNum)&&entry.dose>0){
-      $("#ratioVal").textContent=`1:${(yieldNum/entry.dose).toFixed(2)}`;
+      $("#ratioVal").textContent=formatRatio(yieldNum/entry.dose);
     }else{
       $("#ratioVal").textContent="";
     }
@@ -161,8 +178,7 @@ async function init(){
     $("#brewBody").hidden=false;
     requestWakeLock();
   }catch(error){
-    status.className="status error";
-    status.innerHTML=`<strong>Nem sikerült betölteni a brew móddal.</strong><br>${esc(error.message)}`;
+    loadFailed("Nem sikerült betölteni a brew módot",error.message);
   }
 }
 if(location.protocol==="file:"){$("#status").className="status error";$("#status").innerHTML="<strong>Helyi fájl mód észlelve.</strong><br>Indíts helyi szervert: <code>python -m http.server 8000</code>.";}
