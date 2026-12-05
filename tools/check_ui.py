@@ -275,6 +275,53 @@ def check_catalogue(browser, base):
     return failures
 
 
+@behaviour("profile-layout")
+def check_profile(browser, base):
+    failures = []
+    context, page, errors = new_page(browser, base, "phone")
+    open_page(page, base + pages()["profile-many"])
+    visible = "[...document.querySelectorAll('#variantTable tbody tr:first-child td')].filter(e=>e.offsetWidth).map(e=>e.textContent)"
+    if len(page.evaluate(visible)) != 1:
+        failures.append(f"phone: {len(page.evaluate(visible))} value columns shown, want 1")
+    picks = page.locator("#variantTable .variant-pick")
+    if not all(picks.nth(i).is_visible() for i in range(picks.count())):
+        failures.append("phone: not every variant button is shown")
+    picks.nth(picks.count() - 1).click()
+    page.wait_for_timeout(300)
+    if picks.nth(picks.count() - 1).get_attribute("aria-pressed") != "true" or len(page.evaluate(visible)) != 1:
+        failures.append("phone: choosing a variant does not move the shown values")
+    context.close()
+
+    context, page, errors = new_page(browser, base)
+    open_page(page, base + pages()["profile"])
+    brew = page.locator("#brew-section").bounding_box()
+    chart = page.locator("#chart-section").bounding_box()
+    if not (brew["x"] >= chart["x"] + chart["width"] and abs(brew["y"] - chart["y"]) < 60):
+        failures.append("desktop: the brew values are not in a side column beside the chart")
+    gap = chart["y"] - page.evaluate("(()=>{const r=document.querySelector('.profile-head').getBoundingClientRect();"
+                                     "return Math.max(...[...document.querySelectorAll('.profile-head *')].map(e=>e.getBoundingClientRect().bottom))})()")
+    if gap < 16:
+        failures.append(f"desktop: {gap:.0f}px between the profile head and the chart section, want 16 or more")
+    context.close()
+
+    context, page, errors = new_page(browser, base)
+    page.route("**/profiles/burundi-mubuga/*.json", lambda route: route.fulfill(status=404, body="no"))
+    open_page(page, base + pages()["profile"])
+    if "Nem sikerült betölteni" not in page.inner_text("main"):
+        failures.append("a profile JSON that fails to load is not said on the page")
+    errors[:] = [e for e in errors if "404" not in e]
+    failures += errors
+    context.close()
+
+    context, page, errors = new_page(browser, base)
+    for query in ("", "?id=nincs-ilyen"):
+        open_page(page, base + "profile.html" + query)
+        if not (page.locator("main h1:visible").count() == 1 and page.locator("main a.btn[href='index.html']:visible").count()):
+            failures.append(f"profile.html{query}: no heading with a way back to the catalogue")
+    context.close()
+    return failures
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("names", nargs="*")

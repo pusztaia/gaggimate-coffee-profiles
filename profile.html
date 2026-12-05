@@ -19,23 +19,28 @@
 section{margin-top:2.2rem}
 section h2{font-size:1.3rem;margin:0 0 .8rem}
 .brew-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
-.variant-table-wrap{overflow-x:auto;margin:0 -4px}
-.variant-table{width:100%;border-collapse:separate;border-spacing:4px 0;font-variant-numeric:tabular-nums}
-.variant-table th,.variant-table td{padding:9px 12px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
-.variant-table tbody tr:last-child th,.variant-table tbody tr:last-child td{border-bottom:0}
-.variant-table thead th:first-child,.variant-table tbody th{width:1%}
-.variant-table tbody th{text-align:left;color:var(--muted);font-weight:500;font-size:13px}
-.variant-table tbody th small{font-weight:400;color:var(--gm-faint)}
-.variant-table td{font-family:var(--gm-font-display);font-weight:600;font-size:20px}
-.variant-table thead th{vertical-align:bottom;border-bottom:1px solid var(--line-strong)}
-.variant-table .is-active{background:var(--gm-accent-soft)}
-.variant-table thead th.is-active{border-radius:var(--gm-radius-item) var(--gm-radius-item) 0 0}
-.variant-table tbody tr:last-child td.is-active{border-radius:0 0 var(--gm-radius-item) var(--gm-radius-item)}
-.variant-pick{display:block;margin:0 auto 2px;border:0;background:none;color:var(--text);font:inherit;font-weight:600;font-size:14px;cursor:pointer;padding:2px 4px;border-radius:6px}
-.variant-pick:hover{color:var(--accent)}
-.variant-table .is-active .variant-pick{color:var(--accent)}
-.variant-kind{display:block;font-size:11px;font-weight:500;color:var(--gm-faint);}
+.variant-table,.variant-table thead,.variant-table tbody{display:block;width:100%}
+.variant-table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.variant-table thead tr{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.variant-table thead th:first-child,.variant-table .variant-kind,.variant-table tbody td:not(.is-active){display:none}
+.variant-table thead th{display:flex;min-width:0}
+.variant-pick{min-height:38px;border:1px solid var(--line-strong);border-radius:999px;background:transparent;color:var(--text);font:inherit;font-weight:600;font-size:14px;cursor:pointer;padding:6px 14px;overflow-wrap:anywhere}
+.variant-pick:hover{border-color:var(--accent)}
+.variant-pick[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.variant-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;border-bottom:1px solid var(--line)}
+.variant-table tbody tr:last-child{border-bottom:0}
+.variant-table tbody th{text-align:left;color:var(--muted);font-weight:500;font-size:14px;padding:9px 0}
+.variant-table tbody th small{font-weight:400;font-size:13px;color:var(--gm-faint)}
+.variant-table td{font-family:var(--gm-font-display);font-weight:600;font-size:20px;padding:9px 0;text-align:right;overflow-wrap:anywhere}
 .variant-hint{margin:10px 0 0;color:var(--gm-faint);font-size:13px}
+.variant-kind{display:block;font-size:13px;font-weight:500;color:var(--gm-faint)}
+@media(pointer:coarse){.variant-pick,.variant-pick-head{min-height:44px}.chart-toggles label{min-height:44px}}
+@media(min-width:1101px){
+  #dashboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,420px);column-gap:24px;align-items:start}
+  #dashboard>.profile-head{grid-column:1/-1;margin-bottom:28px}
+  #dashboard>section{grid-column:1;margin-top:0;margin-bottom:28px;min-width:0}
+  #dashboard>#brew-section{grid-column:2;grid-row:2/span 4;position:sticky;top:calc(var(--gm-bar-h) + 16px);max-height:calc(100dvh - var(--gm-bar-h) - 32px);overflow-y:auto}
+}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sub-head{font-size:13px;font-weight:600;color:var(--muted);margin:18px 0 10px}
 .variant-row{display:flex;gap:.6rem;align-items:center;margin-top:1rem;flex-wrap:wrap}.variant-row select{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:var(--gm-radius-item);padding:.55rem .7rem}
@@ -54,24 +59,27 @@ section h2{font-size:1.3rem;margin:0 0 .8rem}
 .version-badge{font-size:.75rem;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:.15rem .55rem}
 .version-kind{font-size:.75rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.15rem .55rem}
 .version-actions{display:flex;gap:.4rem;flex-wrap:wrap}
-.version-actions .btn{padding:.55rem .75rem;font-size:.75rem;min-height:36px}
+.version-actions .btn{padding:.55rem .75rem;font-size:.8rem}
 .md-body h1,.md-body h2,.md-body h3{line-height:1.2}
 .md-body table{width:100%;border-collapse:collapse;font-size:.88rem}.md-body th,.md-body td{padding:.6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.md-body th{background:var(--surface2)}
 .version-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;margin-bottom:8px}
-.version-column{min-width:0;overflow-x:auto;border:1px solid var(--line);border-radius:var(--gm-radius-item);padding:12px 14px}
+.version-column{min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:var(--gm-radius-item);padding:12px 14px}
 .version-column-head{font-family:var(--gm-font-display);font-weight:600;font-size:20px;color:var(--accent);margin:0 0 6px}
 .version-column table{font-size:.82rem}.version-column th,.version-column td{padding:.45rem .5rem}
 .version-column p{margin:.5rem 0}
 #phaseBlock+#dialinBlock{margin-top:18px}
 .version-column.is-active{border-color:var(--accent);background:var(--gm-accent-soft)}
-.variant-pick-head{display:block;width:100%;text-align:left;border:0;background:none;cursor:pointer;padding:0;color:var(--text)}
+.variant-pick-head{display:block;width:100%;min-height:32px;text-align:left;border:0;background:none;cursor:pointer;padding:0;color:var(--text)}
 .version-column.is-active .variant-pick-head,.variant-pick-head:hover{color:var(--accent)}
-.variant-pick-head .variant-kind{display:inline;margin-left:6px;vertical-align:middle}
+.variant-pick-head .variant-kind{display:inline;font-size:13px;margin-left:6px;vertical-align:middle}
+@media(pointer:coarse){.variant-pick-head{min-height:44px}}
+.version-column.is-active :is(.variant-pick-head,.variant-kind,small){color:var(--text)}
+.version-column.is-active .variant-kind,.version-column.is-active small{color:var(--muted)}
 .phase-table{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums}
 .phase-table th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line-strong);padding:.4rem .45rem}
 .phase-table td{border-bottom:1px solid var(--line);padding:.4rem .45rem;vertical-align:top}
-.phase-table td.num{white-space:nowrap}
-.phase-table small{color:var(--gm-faint);white-space:nowrap}
+.phase-table td.num{min-width:0}
+.phase-table small{font-size:12px;color:var(--gm-faint)}
 .phase-table tr.total td{font-weight:600;border-bottom:0}
 .notes-head{margin-top:14px}
 .phase-note{font-size:.88rem;color:var(--muted)}.phase-note p{margin:.3rem 0}
@@ -104,11 +112,13 @@ dialog#sendDialog .actions{display:flex;flex-wrap:wrap;gap:.5rem}
 <main id="main" class="container">
   <div id="loadStatus" class="status">Profil betöltése…</div>
   <div id="dashboard" hidden>
+    <header class="profile-head">
     <div class="eyebrow" id="kindLabel"></div>
     <h1 id="title"></h1>
     <p class="subtitle" id="subtitle"></p>
     <p class="origin" id="origin"></p>
     <div class="pills" id="pills"></div>
+    </header>
 
     <section id="brew-section">
       <h2>Főzés</h2>
@@ -116,7 +126,7 @@ dialog#sendDialog .actions{display:flex;flex-wrap:wrap;gap:.5rem}
         <div class="variant-table-wrap">
           <table class="variant-table" id="variantTable"><tbody><tr><td>Verziók betöltése…</td></tr></tbody></table>
         </div>
-        <p class="variant-hint">Egy verzió oszlopfejére kattintva az lesz az aktív: a grafikon, a fázislista és a gombok erre vonatkoznak.</p>
+        <p class="variant-hint">A grafikon, a fázislista és a gombok a kiválasztott verzióra vonatkoznak.</p>
         <div class="brew-controls">
           <div class="actions">
             <a class="btn primary" id="downloadJson" download>Letöltés (JSON)</a>
@@ -226,6 +236,7 @@ async function loadVariant(){
   const entry=state.entry,variant=state.variant;
   $("#chartHost").innerHTML='<div class="status">Grafikon betöltése…</div>';
   state.profile=state.variantProfiles[variant.id]||null;
+  $("#chartHost").__chartDraw=null;
   if(!state.profile)$("#chartHost").innerHTML=`<div class="status error">Nem sikerült betölteni a profil JSON-t.<br>${esc(pathFor(entry,variant.file))}</div>`;
   renderVariantTable();
   renderPhaseColumns();
@@ -235,8 +246,7 @@ async function loadVariant(){
     state.model=buildChartModel(state.profile);
     renderChart();
   }else{
-    state.model=null;
-    $("#chartHost").innerHTML="";
+    state.model=null;  // the message above stays
   }
 }
 
@@ -483,22 +493,37 @@ async function loadRecipe(entry){
   const lifted=new Set();
   [...phases,...dialin].forEach(sec=>{for(let i=sec.start;i<sec.end;i++)lifted.add(i);});
   target.innerHTML=renderMarkdown(lines.filter((_,i)=>!lifted.has(i)).join("\n"));
+  demoteHeadings(target);
 }
 
+function demoteHeadings(host){
+  host.querySelectorAll("h1,h2,h3,h4").forEach(old=>{
+    const h=document.createElement(`h${Math.min(6,Number(old.tagName[1])+2)}`);
+    if(old.id)h.id=old.id;
+    h.append(...old.childNodes);
+    old.replaceWith(h);
+  });
+}
 async function loadMarkdownInto(targetId,url){
   const target=$(`#${targetId}`);
   try{
     target.innerHTML=renderMarkdown(await fetchText(url));
+    demoteHeadings(target);
   }catch(error){
     target.innerHTML=`<p class="status error">Nem sikerült betölteni: ${esc(url)}</p>`;
   }
 }
 
+function loadFailed(title,detail){
+  const status=$("#loadStatus");
+  status.className="load-failed";
+  status.innerHTML=`<h1>${esc(title)}</h1><p class="status error">${esc(detail)}</p><a class="btn primary" href="index.html">Vissza a katalógushoz</a>`;
+}
 async function init(){
   const params=new URLSearchParams(location.search);
   const id=params.get("id");
   const status=$("#loadStatus");
-  if(!id){status.className="status error";status.textContent="Hiányzó profil-azonosító (?id=...).";return;}
+  if(!id){loadFailed("Nincs kiválasztott profil","Hiányzó profil-azonosító (?id=...).");return;}
   try{
     const catalog=await fetchJSON("profiles/catalog.json");
     const entry=(catalog.profiles||[]).find(p=>p.id===id);
@@ -525,8 +550,9 @@ async function init(){
     loadRecipe(entry);
     loadMarkdownInto("changelogBody",pathFor(entry,changelogFile(entry)));
   }catch(error){
-    status.className="status error";
-    status.innerHTML=`<strong>Nem sikerült betölteni a profilt.</strong><br>${esc(error.message)}`;
+    $("#dashboard").hidden=true;
+    status.hidden=false;
+    loadFailed("Nem sikerült betölteni a profilt",error.message);
   }
 }
 if(location.protocol==="file:"){$("#loadStatus").className="status error";$("#loadStatus").innerHTML="<strong>Helyi fájl mód észlelve.</strong><br>Indíts helyi szervert: <code>python -m http.server 8000</code>.";}
