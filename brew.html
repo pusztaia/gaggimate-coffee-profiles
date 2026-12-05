@@ -1,18 +1,17 @@
 <!doctype html>
-<html lang="hu" data-theme="dark">
+<html lang="hu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
-<meta name="theme-color" content="#171210">
+<meta name="theme-color" content="#17110d">
 <meta name="description" content="GaggiMate Brew Mode – nagyméretű, gép melletti kivonat recept és profil adatokból.">
 <title>Brew mode</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" href="assets/icons/icon-192.png" type="image/png">
 <link rel="stylesheet" href="assets/css/theme.css">
-<script>/* set the theme before first paint (theme.css defaults to the dark Roast theme) */
-try{const t=localStorage.getItem("gaggimate-theme");document.documentElement.dataset.theme=t||"dark";}catch(e){}
-</script>
+<!-- the theme before the first paint (see assets/js/site-shell.js) -->
+<script>(function(){var m;try{m=localStorage.getItem("gm-theme");if(!m){m=localStorage.getItem("gaggimate-theme");if(m){localStorage.setItem("gm-theme",m);localStorage.removeItem("gaggimate-theme");}}}catch(e){}if(m!=="light"&&m!=="dark")m=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=m;})();</script>
 <style>
 .coffee-name{font-family:var(--gm-font-display);font-size:clamp(1.9rem,8vw,2.6rem);font-weight:600;line-height:1.05;margin:.8rem 0 .2rem;}
 .coffee-sub{color:var(--muted);font-weight:700;margin:0 0 1.4rem}
@@ -52,11 +51,10 @@ main.container.brew-container{max-width:520px;padding-top:1.2rem;text-align:cent
     <a class="brand" href="index.html" aria-label="GaggiMate Coffee Profiles – katalógus"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h12v3.5a5.5 5.5 0 0 1-5.5 5.5h-1a5.5 5.5 0 0 1-5.5-5.5Z"/><path d="M16.5 11h1.25a2.5 2.5 0 0 1 0 5H16"/><path d="M3.5 21.5h15"/><path d="M8.5 3c-.8 1 .8 2 0 3.5M12.5 3c-.8 1 .8 2 0 3.5"/></svg><span class="brand-name">Coffee Profiles <span>GaggiMate</span></span></a>
     <a class="home-link" id="backLink" href="index.html">← Profil</a>
     <div class="topbar-end">
-      <button class="icon-btn" id="themeBtn" aria-label="Téma váltása" title="Téma váltása">◐</button>
     </div>
   </div>
 </header>
-<script src="assets/js/site-nav.js"></script>
+<script src="assets/js/site-shell.js"></script>
 <main class="container brew-container">
   <div id="status" class="status">Betöltés…</div>
   <div id="brewBody" hidden>
@@ -99,9 +97,6 @@ main.container.brew-container{max-width:520px;padding-top:1.2rem;text-align:cent
 const $=(sel,root=document)=>root.querySelector(sel);
 const CHECKLIST_ITEMS=["Kosár száraz","Pontos dózis kimérve","WDT elvégezve","Tamp egyenletes","Puck screen a helyén","Mérleg csatlakoztatva és nullázva"];
 
-function setTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem("gaggimate-theme",theme);}
-setTheme(localStorage.getItem("gaggimate-theme")||"dark");
-$("#themeBtn").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
 
 let wakeLock=null;
 async function requestWakeLock(){
@@ -118,14 +113,14 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 
 function renderChecklist(id){
   const key=`gaggimate-brew-checklist-${id}`;
-  const saved=JSON.parse(localStorage.getItem(key)||"[]");
+  let saved=[];try{saved=JSON.parse(localStorage.getItem(key)||"[]");}catch(e){/* private mode */}
   $("#checklistItems").innerHTML=CHECKLIST_ITEMS.map((label,i)=>`<label><input type="checkbox" data-idx="${i}" ${saved[i]?"checked":""}>${esc(label)}</label>`).join("");
   $("#checklistItems").addEventListener("change",event=>{
     const checks=CHECKLIST_ITEMS.map((_,i)=>{
       const box=$(`[data-idx="${i}"]`,$("#checklistItems"));
       return box?box.checked:false;
     });
-    localStorage.setItem(key,JSON.stringify(checks));
+    try{localStorage.setItem(key,JSON.stringify(checks));}catch(e){/* private mode */}
   });
 }
 

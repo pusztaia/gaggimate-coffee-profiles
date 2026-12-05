@@ -1,18 +1,17 @@
 <!doctype html>
-<html lang="hu" data-theme="light">
+<html lang="hu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#191310">
+<meta name="theme-color" content="#17110d">
 <meta name="description" content="Moduláris GaggiMate Coffee Profiles katalógus JSON-alapú profilkártyákkal.">
 <title>GaggiMate Coffee Profiles</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" href="assets/icons/icon-192.png" type="image/png">
 <link rel="stylesheet" href="assets/css/theme.css">
-<script>/* set the theme before first paint (theme.css defaults to the dark Roast theme) */
-try{const t=localStorage.getItem("gaggimate-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){}
-</script>
+<!-- the theme before the first paint (see assets/js/site-shell.js) -->
+<script>(function(){var m;try{m=localStorage.getItem("gm-theme");if(!m){m=localStorage.getItem("gaggimate-theme");if(m){localStorage.setItem("gm-theme",m);localStorage.removeItem("gaggimate-theme");}}}catch(e){}if(m!=="light"&&m!=="dark")m=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=m;})();</script>
 <link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body>
@@ -24,11 +23,10 @@ try{const t=localStorage.getItem("gaggimate-theme");document.documentElement.dat
       <span class="brand-name">Coffee Profiles <span>GaggiMate</span></span>
     </a>
     <div class="topbar-end">
-      <button class="icon-btn" id="themeBtn" aria-label="Téma váltása" title="Téma váltása">◐</button>
     </div>
   </div>
 </header>
-<script src="assets/js/site-nav.js"></script>
+<script src="assets/js/site-shell.js"></script>
 
 <main id="main">
 <div class="container">
@@ -471,17 +469,6 @@ function resolveRelativePath(base,rel){
   });
   return stack.join("/");
 }
-function setTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem("gaggimate-theme",theme);}
-function preferredTheme(){
-  const saved=localStorage.getItem("gaggimate-theme");
-  if(saved)return saved;
-  return window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
-}
-if(window.matchMedia){
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",event=>{
-    if(!localStorage.getItem("gaggimate-theme"))setTheme(event.matches?"dark":"light");
-  });
-}
 
 // "Profil részletei" opens and closes together with the card(s) next to it in the same grid row,
 // so the row's cards keep the same height. "toggle" doesn't bubble, hence the capture listener.
@@ -510,8 +497,6 @@ $("#searchInput").addEventListener("input",event=>{state.query=event.target.valu
 $("#processSelect").addEventListener("change",event=>{state.process=event.target.value;renderProfiles();syncURL();});
 $("#sortSelect").addEventListener("change",event=>{state.sort=event.target.value;renderProfiles();syncURL();});
 $("#tasteToggle").addEventListener("click",()=>setTasteExpanded($("#tasteRow").hidden));
-$("#themeBtn").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
-setTheme(preferredTheme());
 if(location.protocol==="file:"){$("#catalogStatus").className="status error";$("#catalogStatus").innerHTML="<strong>Helyi fájl mód észlelve.</strong><br>A böngésző a kapcsolódó JSON/Markdown fájlokat valószínűleg nem engedi betölteni. Indíts helyi szervert: <code>python -m http.server 8000</code>.";}
 loadCatalog();
 </script>

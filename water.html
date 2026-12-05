@@ -1,18 +1,17 @@
 <!doctype html>
-<html lang="hu" data-theme="light">
+<html lang="hu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#191310">
+<meta name="theme-color" content="#17110d">
 <meta name="description" content="GaggiMate kávévíz – Epsom-só + szódabikarbóna vízreceptek desztillált vízből, GH/KH kalkulátorral.">
 <title>Kávévíz · GaggiMate</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" href="assets/icons/icon-192.png" type="image/png">
 <link rel="stylesheet" href="assets/css/theme.css">
-<script>/* set the theme before first paint (theme.css defaults to the dark Roast theme) */
-try{const t=localStorage.getItem("gaggimate-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){}
-</script>
+<!-- the theme before the first paint (see assets/js/site-shell.js) -->
+<script>(function(){var m;try{m=localStorage.getItem("gm-theme");if(!m){m=localStorage.getItem("gaggimate-theme");if(m){localStorage.setItem("gm-theme",m);localStorage.removeItem("gaggimate-theme");}}}catch(e){}if(m!=="light"&&m!=="dark")m=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=m;})();</script>
 <style>
 h2{font-size:1.25rem;margin:2.2rem 0 .8rem;}
 .notice{border:1px solid color-mix(in srgb,var(--warn) 45%,var(--line));background:color-mix(in srgb,var(--warn) 8%,var(--surface));border-radius:var(--radius-md);padding:.9rem 1rem;font-size:.9rem}
@@ -59,11 +58,10 @@ ul.plain{margin:.4rem 0 0;padding-left:1.1rem}
     <a class="brand" href="index.html" aria-label="GaggiMate Coffee Profiles – katalógus"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h12v3.5a5.5 5.5 0 0 1-5.5 5.5h-1a5.5 5.5 0 0 1-5.5-5.5Z"/><path d="M16.5 11h1.25a2.5 2.5 0 0 1 0 5H16"/><path d="M3.5 21.5h15"/><path d="M8.5 3c-.8 1 .8 2 0 3.5M12.5 3c-.8 1 .8 2 0 3.5"/></svg><span class="brand-name">Coffee Profiles <span>GaggiMate</span></span></a>
     <div class="topbar-end">
       <button class="icon-btn" id="langBtn" aria-label="Language / Nyelv" title="Language / Nyelv">EN</button>
-      <button class="icon-btn" id="themeBtn" data-i18n-attr="aria-label:theme;title:theme" aria-label="Téma váltása" title="Téma váltása">◐</button>
     </div>
   </div>
 </header>
-<script src="assets/js/site-nav.js"></script>
+<script src="assets/js/site-shell.js"></script>
 <main class="container">
   <h1 data-i18n="title">Kávévíz</h1>
   <p class="lead" data-i18n="lead">Reprodukálható vízprofilok desztillált vízből, Epsom-sóval (MgSO4·7H2O) és szódabikarbónával (NaHCO3). Az Epsom-só adja a GH-t (összkeménység), a szódabikarbóna a KH-t (alkalinitás) — a többi változót (őrlés, hozam, hőmérséklet) előbb állítsd be.</p>
@@ -260,19 +258,6 @@ function applyLang(next){
   storageSet("gaggimate-lang",lang);
 }
 
-function setTheme(theme){document.documentElement.dataset.theme=theme;storageSet("gaggimate-theme",theme);}
-function preferredTheme(){
-  const saved=storageGet("gaggimate-theme");
-  if(saved)return saved;
-  return window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
-}
-if(window.matchMedia){
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",event=>{
-    if(!storageGet("gaggimate-theme"))setTheme(event.matches?"dark":"light");
-  });
-}
-setTheme(preferredTheme());
-$("#themeBtn").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
 $("#langBtn").addEventListener("click",()=>applyLang(lang==="hu"?"en":"hu"));
 
 // The machine-safety heading is the notice's link target.

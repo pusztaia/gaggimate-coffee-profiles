@@ -26,7 +26,7 @@ const SHELL_ASSETS = [
   "assets/js/profile-common.js",
   "assets/js/finder-rules.js",
   "assets/js/pwa-register.js",
-  "assets/js/site-nav.js",
+  "assets/js/site-shell.js",
   "assets/js/docs-data.js",
   "assets/js/md-modal.js",
   "assets/js/profile-chart.js",

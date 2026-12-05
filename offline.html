@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="hu" data-theme="light">
+<html lang="hu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nincs kapcsolat · GaggiMate Coffee Profiles</title>
 <link rel="stylesheet" href="assets/css/theme.css">
-<script>try{const t=localStorage.getItem("gaggimate-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){}</script>
+<script>(function(){var m;try{m=localStorage.getItem("gm-theme");if(!m){m=localStorage.getItem("gaggimate-theme");if(m){localStorage.setItem("gm-theme",m);localStorage.removeItem("gaggimate-theme");}}}catch(e){}if(m!=="light"&&m!=="dark")m=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=m;})();</script>
 <style>
 body{min-height:100svh;display:grid;place-items:center;text-align:center;padding:2rem}
 .box{max-width:440px;background:var(--gm-surface);border:1px solid var(--gm-line);border-radius:var(--gm-radius-panel);padding:24px 26px}

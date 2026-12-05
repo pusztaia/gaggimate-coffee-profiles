@@ -135,6 +135,69 @@ def behaviour(name):
     return register
 
 
+@behaviour("shell")
+def check_shell(browser, base):
+    failures = []
+    theme = "document.documentElement.dataset.theme"
+
+    context, page, errors = new_page(browser, base, theme="light",
+                                     init="if(!sessionStorage.x){sessionStorage.x=1;localStorage.setItem('gaggimate-theme','dark')}")
+    open_page(page, base + "index.html")
+    got = page.evaluate(f"[{theme}, localStorage.getItem('gm-theme')]")
+    if got != ["dark", "dark"]:
+        failures.append(f"old stored theme not taken over: {got}")
+    context.close()
+
+    blocked = "Object.defineProperty(window,'localStorage',{get(){throw new Error('storage blocked')}})"
+    context, page, errors = new_page(browser, base, theme="light", init=blocked)
+    for key, path in pages().items():
+        if key == "shot-viewer":
+            continue
+        errors.clear()
+        open_page(page, base + path)
+        if errors:
+            failures.append(f"{key} with blocked storage: {errors[0]}")
+        if page.evaluate(theme) != "light":
+            failures.append(f"{key} with blocked storage does not follow the system theme")
+    context.close()
+
+    context, page, errors = new_page(browser, base, "phone")
+    for key in ("index", "water", "brew"):
+        open_page(page, base + pages()[key])
+        labels = page.evaluate("[...document.querySelectorAll('.site-tabs a, .site-tabs button')].filter(e=>e.offsetHeight).map(e=>e.textContent.trim())")
+        if labels != ["Katalógus", "Kereső", "Összehasonlítás", "Tudásbázis", "Menü"]:
+            failures.append(f"{key} phone bottom bar: {labels}")
+        covered = page.evaluate("""()=>{scrollTo({top:document.body.scrollHeight,behavior:'instant'});
+          const bar=document.querySelector('.site-tabs'), main=document.querySelector('main');
+          return bar ? main.getBoundingClientRect().bottom - bar.getBoundingClientRect().top : null}""")
+        if covered is None or covered > 1:
+            failures.append(f"{key} phone: the bottom bar covers the page end by {covered}")
+    context.close()
+
+    for size, want_links, want_menu in (("desktop", 7, False), ("ipad", 0, True)):
+        context, page, errors = new_page(browser, base, size)
+        open_page(page, base + "index.html")
+        links = page.evaluate("[...document.querySelectorAll('.site-nav a')].filter(e=>e.offsetHeight).length")
+        menu = page.is_visible(".site-menu-btn")
+        if (links, menu) != (want_links, want_menu):
+            failures.append(f"{size}: {links} top links, menu button {menu}")
+        context.close()
+
+    context, page, errors = new_page(browser, base, theme="dark")
+    open_page(page, base + "index.html")
+    try:
+        for label, want in (("Világos", ["light", "light"]), ("Rendszer", ["dark", None])):
+            page.click("#themeBtn", timeout=3000)
+            page.click(f".theme-menu button:has-text('{label}')", timeout=3000)
+            got = page.evaluate(f"[{theme}, localStorage.getItem('gm-theme')]")
+            if got != want:
+                failures.append(f"theme choice {label}: {got}")
+    except Exception as error:  # a missing control is a failure, not a crash of the check
+        failures.append(f"theme dialog: {str(error).splitlines()[0]}")
+    context.close()
+    return failures
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("names", nargs="*")
