@@ -191,7 +191,7 @@ def check_referenced_files(issues: list[str]) -> None:
         for src in re.findall(r'<script[^>]+src="([^"]+)"', html):
             if src.startswith(("http:", "https:")):
                 continue
-            if not (ROOT / src).is_file():
+            if not (ROOT / src.split("?")[0]).is_file():
                 issues.append(f"{html_name}: <script src> not found: {src}")
         for href in re.findall(r'rel="(?:manifest|apple-touch-icon|icon)"[^>]*href="([^"]+)"', html):
             if not (ROOT / href).is_file():
@@ -213,7 +213,7 @@ def check_referenced_files(issues: list[str]) -> None:
             for rel_path in re.findall(r'"([^"]+)"', match.group(1)):
                 if rel_path in ("./",):
                     continue
-                if not (ROOT / rel_path).is_file():
+                if not (ROOT / rel_path.split("?")[0]).is_file():
                     issues.append(f"sw.js: SHELL_ASSETS entry not found: {rel_path}")
 
 

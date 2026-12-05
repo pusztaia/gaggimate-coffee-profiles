@@ -209,4 +209,6 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   .brand,summary{display:flex;align-items:center}
   .md-toc a,.modal-body li>a:only-child{display:flex;align-items:center;min-height:44px}
 }
+#swUpdateBanner{position:fixed;left:0;right:0;bottom:0;z-index:300;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line-strong);box-shadow:var(--shadow)}
+@media(max-width:760px){#swUpdateBanner{bottom:calc(57px + env(safe-area-inset-bottom,0px));padding-bottom:10px}}
 @media print{.topbar,.toolbar,.filter-row,.card-actions,.docs-grid,#knowledgeGroups,.modular,.modal,.site-menu,.site-tabs{display:none!important}body{background:#fff}.profile-card,.setup-card{break-inside:avoid}.profile-grid{grid-template-columns:1fr 1fr}}

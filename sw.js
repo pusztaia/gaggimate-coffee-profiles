@@ -1,6 +1,8 @@
 "use strict";
-/* Bump both names whenever SHELL_ASSETS or the fetch strategy changes, so the
- * activate handler cleanly drops the previous version's caches. */
+/* Bump both names whenever SHELL_ASSETS, a shared stylesheet or script, or the fetch
+ * strategy changes, and the ?v= of every shared URL (here and in the pages) with them:
+ * the previous worker still controls the first visit after a deploy and would serve its
+ * cached file for an unchanged URL beside the new pages. tools/check_ui.py checks it. */
 const SHELL_CACHE = "gm-shell-v23";
 const DATA_CACHE = "gm-data-v23";
 
@@ -17,19 +19,19 @@ const SHELL_ASSETS = [
   "add-profile.html",
   "offline.html",
   "manifest.json",
-  "assets/css/theme.css",
-  "assets/css/app.css",
+  "assets/css/theme.css?v=23",
+  "assets/css/app.css?v=23",
   "assets/fonts/Figtree-latin-ext.woff2",
   "assets/fonts/Figtree-latin.woff2",
   "assets/fonts/Newsreader-latin-ext.woff2",
   "assets/fonts/Newsreader-latin.woff2",
-  "assets/js/profile-common.js",
-  "assets/js/finder-rules.js",
-  "assets/js/pwa-register.js",
-  "assets/js/site-shell.js",
-  "assets/js/docs-data.js",
-  "assets/js/md-modal.js",
-  "assets/js/profile-chart.js",
+  "assets/js/profile-common.js?v=23",
+  "assets/js/finder-rules.js?v=23",
+  "assets/js/pwa-register.js?v=23",
+  "assets/js/site-shell.js?v=23",
+  "assets/js/docs-data.js?v=23",
+  "assets/js/md-modal.js?v=23",
+  "assets/js/profile-chart.js?v=23",
   "assets/icons/icon-192.png",
   "assets/icons/icon-512.png",
   "assets/icons/icon-maskable-512.png",
@@ -37,7 +39,7 @@ const SHELL_ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS))
+    caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS.map((url) => new Request(url, { cache: "reload" }))))
   );
 });
 

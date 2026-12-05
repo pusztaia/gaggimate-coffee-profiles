@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" href="assets/icons/icon-192.png" type="image/png">
-<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/theme.css?v=23">
 <!-- the theme before the first paint (see assets/js/site-shell.js) -->
 <script>(function(){var m;try{m=localStorage.getItem("gm-theme");if(!m){m=localStorage.getItem("gaggimate-theme");if(m){localStorage.setItem("gm-theme",m);localStorage.removeItem("gaggimate-theme");}}}catch(e){}if(m!=="light"&&m!=="dark")m=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=m;})();</script>
 <style>
@@ -38,7 +38,7 @@
 @media(pointer:coarse){.option-row label,.optional-row input{min-height:44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/app.css?v=23">
 </head>
 <body>
 <header class="topbar">
@@ -48,7 +48,7 @@
     </div>
   </div>
 </header>
-<script src="assets/js/site-shell.js"></script>
+<script src="assets/js/site-shell.js?v=23"></script>
 <main class="container">
   <h1>Profilkereső</h1>
   <p class="lead">Nem generál új profilt — egy már meglévő, dokumentált GaggiMate archetípust és kiindulópont-receptet ajánl egy ismeretlen kávéhoz, feldolgozás, pörkölés és kívánt csésze-stílus alapján.</p>
@@ -119,7 +119,7 @@
     </div>
   </div>
 </main>
-<script src="assets/js/finder-rules.js"></script>
+<script src="assets/js/finder-rules.js?v=23"></script>
 <script>
 "use strict";
 const $=(sel,root=document)=>root.querySelector(sel);
@@ -163,6 +163,6 @@ $("#finderForm").addEventListener("submit",event=>{
   renderResult(findProfileRecommendation(input));
 });
 </script>
-<script src="assets/js/pwa-register.js"></script>
+<script src="assets/js/pwa-register.js?v=23"></script>
 </body>
 </html>

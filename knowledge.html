@@ -9,10 +9,10 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" href="assets/icons/icon-192.png" type="image/png">
-<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/theme.css?v=23">
 <!-- the theme before the first paint (see assets/js/site-shell.js) -->
 <script>(function(){var m;try{m=localStorage.getItem("gm-theme");if(!m){m=localStorage.getItem("gaggimate-theme");if(m){localStorage.setItem("gm-theme",m);localStorage.removeItem("gaggimate-theme");}}}catch(e){}if(m!=="light"&&m!=="dark")m=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=m;})();</script>
-<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/app.css?v=23">
 </head>
 <body>
 <a class="skip" href="#main">Ugrás a tartalomhoz</a>
@@ -26,7 +26,7 @@
     </div>
   </div>
 </header>
-<script src="assets/js/site-shell.js"></script>
+<script src="assets/js/site-shell.js?v=23"></script>
 
 <main id="main">
 <div class="container">
@@ -46,9 +46,9 @@
 </div>
 </main>
 
-<script src="assets/js/profile-common.js"></script>
-<script src="assets/js/docs-data.js"></script>
-<script src="assets/js/md-modal.js"></script>
+<script src="assets/js/profile-common.js?v=23"></script>
+<script src="assets/js/docs-data.js?v=23"></script>
+<script src="assets/js/md-modal.js?v=23"></script>
 <script>
 "use strict";
 function knowledgeCardHTML(item){
@@ -76,6 +76,6 @@ document.addEventListener("click",event=>{
 document.getElementById("kbSearchInput").addEventListener("input",event=>renderKnowledge(event.target.value));
 renderKnowledge();
 </script>
-<script src="assets/js/pwa-register.js"></script>
+<script src="assets/js/pwa-register.js?v=23"></script>
 </body>
 </html>

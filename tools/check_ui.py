@@ -421,6 +421,37 @@ def check_shot_load(browser, base):
     return failures
 
 
+@behaviour("asset-versions")
+def check_asset_versions(browser, base):
+    """An older service worker serves its cached copy of an unchanged URL beside the new pages, so every
+    shared stylesheet and script is asked for as ?v=<the cache version of sw.js>."""
+    sw = (ROOT / "sw.js").read_text(encoding="utf-8")
+    version = re.search(r'gm-shell-v(\d+)', sw).group(1)
+    failures = []
+    for path in [*ROOT.glob("*.html"), ROOT / "shot-logs/shot-viewer.html", ROOT / "sw.js"]:
+        for url in re.findall(r'"((?:\.\./)?assets/[^"]+\.(?:css|js)(?:\?[^"]*)?)"', path.read_text(encoding="utf-8")):
+            if not url.endswith(f"?v={version}"):
+                failures.append(f"{path.name}: {url} has no ?v={version}")
+    if 'cache: "reload"' not in sw:
+        failures.append("sw.js: the precache may take old files from the browser's HTTP cache")
+    return failures
+
+
+@behaviour("update-banner")
+def check_update_banner(browser, base):
+    failures = []
+    context, page, errors = new_page(browser, base, "phone")
+    open_page(page, base + pages()["index"])
+    page.evaluate("showUpdateBanner({})")
+    banner, tabs = page.locator("#swUpdateBanner").bounding_box(), page.locator(".site-tabs").bounding_box()
+    if banner["y"] + banner["height"] > tabs["y"] + 1:
+        failures.append("phone: the update banner covers the bottom bar")
+    failures += [f"phone: {what}" for what in page.evaluate(METRICS, True)]
+    failures += errors
+    context.close()
+    return failures
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("names", nargs="*")

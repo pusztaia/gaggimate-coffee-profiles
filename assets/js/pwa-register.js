@@ -6,8 +6,7 @@ function showUpdateBanner(registration){
   if(document.getElementById("swUpdateBanner"))return;
   const bar=document.createElement("div");
   bar.id="swUpdateBanner";
-  bar.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:300;background:#7d1d2f;color:#fff;padding:.8rem 1rem;display:flex;gap:.8rem;align-items:center;justify-content:center;flex-wrap:wrap;font:14px/1.4 system-ui,-apple-system,BlinkMacSystemFont,sans-serif;box-shadow:0 -6px 20px rgba(0,0,0,.25)";
-  bar.innerHTML='<span>Új verzió érhető el.</span><button id="swUpdateBtn" style="background:#fff;color:#7d1d2f;border:0;border-radius:999px;padding:.45rem 1rem;font-weight:800;cursor:pointer">Frissítés most</button>';
+  bar.innerHTML='<span>Új verzió érhető el.</span><button type="button" id="swUpdateBtn" class="btn primary">Frissítés most</button>';
   document.body.appendChild(bar);
   document.getElementById("swUpdateBtn").addEventListener("click",()=>{
     registration.waiting?.postMessage({type:"SKIP_WAITING"});
