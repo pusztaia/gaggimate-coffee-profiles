@@ -14,41 +14,28 @@
 try{const t=localStorage.getItem("gaggimate-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){}
 </script>
 <style>
-:root{--max:1040px}
-*{box-sizing:border-box}
-body{margin:0;min-width:320px;background:var(--bg);color:var(--text);font-family:var(--gm-font);-webkit-font-smoothing:antialiased}
-a{color:inherit}button,select{font:inherit}
-.topbar{position:sticky;top:0;z-index:40;backdrop-filter:blur(18px);background:color-mix(in srgb,var(--bg) 84%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
-.topbar-inner{max-width:var(--max);margin:auto;padding:.75rem 1.1rem;display:flex;align-items:center;gap:1rem}
-/* Tools-style buttons come from site.css */
-.icon-btn{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:.5rem .72rem;cursor:pointer}
-.container{max-width:var(--max);margin:auto;padding:1.5rem 1.1rem 3rem}
-h1{font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.03em;margin:0 0 1.2rem}
 .picker-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
 .picker{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:1rem;box-shadow:var(--shadow-soft)}
-.picker label{display:block;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.4rem}
+.picker label{display:block;font-size:.75rem;font-weight:600;color:var(--muted);margin-bottom:.4rem}
 .picker select:disabled{opacity:1;color:var(--muted);cursor:default}
 .picker select{width:100%;border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:var(--gm-radius-item);padding:.6rem .7rem;margin-bottom:.5rem}
 .picker .swatch{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:.4rem;vertical-align:middle}
 section{margin-top:2rem}
 section h2{font-size:1.2rem;margin:0 0 .8rem}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);padding:1.2rem}
 .chart-host{position:relative}.mini-chart{width:100%;height:auto;display:block;overflow:visible}
 .legend{display:flex;flex-wrap:wrap;gap:1rem;font-size:.78rem;color:var(--muted);margin-top:.6rem}
-.chart-fallback-note{color:var(--muted);font-size:.74rem;margin:.6rem 0 0}
+.chart-fallback-note{color:var(--muted);font-size:.75rem;margin:.6rem 0 0}
 .legend i{display:inline-block;width:20px;height:0;border-top-width:3px;border-top-style:solid;margin-right:.3rem;vertical-align:middle}
 table{width:100%;border-collapse:collapse;font-size:.88rem}
 th,td{padding:.6rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.05em}
+th{color:var(--muted);font-size:.75rem;}
 td.diff{font-weight:600;color:var(--accent)}
 .summary-list{margin:0;padding-left:1.2rem;color:var(--text)}
 .summary-list li{margin-bottom:.4rem}
-.status{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-md);padding:1rem 1.1rem;color:var(--muted)}.status.error{border-color:#bb6b62;background:color-mix(in srgb,#bb6b62 10%,var(--surface));color:var(--text)}
 @media(max-width:720px){.picker-row{grid-template-columns:1fr}table{font-size:.8rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/site-nav.css">
+<link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body>
 <header class="topbar">

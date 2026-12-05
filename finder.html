@@ -14,18 +14,6 @@
 try{const t=localStorage.getItem("gaggimate-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){}
 </script>
 <style>
-:root{--max:760px}
-*{box-sizing:border-box}
-body{margin:0;min-width:320px;background:var(--bg);color:var(--text);font-family:var(--gm-font);-webkit-font-smoothing:antialiased}
-a{color:inherit}button,select{font:inherit}
-.topbar{position:sticky;top:0;z-index:40;backdrop-filter:blur(18px);background:color-mix(in srgb,var(--bg) 84%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
-.topbar-inner{max-width:var(--max);margin:auto;padding:.75rem 1.1rem;display:flex;align-items:center;gap:1rem}
-/* Tools-style buttons come from site.css */
-.icon-btn{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:.5rem .72rem;cursor:pointer}
-.container{max-width:var(--max);margin:auto;padding:1.5rem 1.1rem 3rem}
-h1{font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.03em;margin:0 0 .3rem}
-.lead{color:var(--muted);margin:0 0 1.5rem}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);padding:1.3rem}
 .field-group{margin-bottom:1.2rem}
 .field-group label.title{display:block;font-weight:600;font-size:.85rem;margin-bottom:.5rem}
 .option-row{display:flex;flex-wrap:wrap;gap:.45rem}
@@ -41,19 +29,15 @@ h1{font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.03em;margin:0 0 .3rem}
 .recipe-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin:1rem 0}
 .recipe-stat{background:var(--surface2);border-radius:var(--radius-md);padding:.75rem;text-align:center}
 .recipe-stat strong{display:block;font-size:1.05rem}
-.recipe-stat span{display:block;color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;margin-top:.15rem}
+.recipe-stat span{display:block;color:var(--muted);font-size:.75rem;margin-top:.15rem}
 .reasoning-list{margin:0;padding-left:1.1rem}
 .reasoning-list li{margin-bottom:.45rem;color:var(--text)}
 .alternative-box{border:1px solid var(--line);background:var(--surface2);border-radius:var(--radius-md);padding:.9rem 1rem;margin-top:1rem}
 .disclaimer{color:var(--muted);font-size:.78rem;margin-top:1rem;font-style:italic}
-.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);text-decoration:none;border-radius:999px;padding:.65rem .95rem;cursor:pointer;font-weight:600;font-size:.84rem;display:inline-flex;align-items:center;gap:.4rem}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
 @media(max-width:480px){.recipe-grid{grid-template-columns:1fr 1fr}.optional-row{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/site-nav.css">
+<link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body>
 <header class="topbar">

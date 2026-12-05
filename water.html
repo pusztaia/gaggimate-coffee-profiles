@@ -14,18 +14,7 @@
 try{const t=localStorage.getItem("gaggimate-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){}
 </script>
 <style>
-:root{--max:860px}
-*{box-sizing:border-box}
-body{margin:0;min-width:320px;background:var(--bg);color:var(--text);font-family:var(--gm-font);-webkit-font-smoothing:antialiased}
-a{color:inherit}button,input{font:inherit}
-.topbar{position:sticky;top:0;z-index:40;backdrop-filter:blur(18px);background:color-mix(in srgb,var(--bg) 84%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
-.topbar-inner{max-width:var(--max);margin:auto;padding:.75rem 1.1rem;display:flex;align-items:center;gap:.5rem}
-.icon-btn{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:.5rem .72rem;cursor:pointer;font-weight:700}
-.container{max-width:var(--max);margin:auto;padding:1.5rem 1.1rem 3rem}
-h1{font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.03em;margin:0 0 .3rem}
-h2{font-size:1.25rem;margin:2.2rem 0 .8rem;letter-spacing:-.01em}
-.lead{color:var(--muted);margin:0 0 1.2rem}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);padding:1.3rem}
+h2{font-size:1.25rem;margin:2.2rem 0 .8rem;}
 .notice{border:1px solid color-mix(in srgb,var(--warn) 45%,var(--line));background:color-mix(in srgb,var(--warn) 8%,var(--surface));border-radius:var(--radius-md);padding:.9rem 1rem;font-size:.9rem}
 .recipe-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .recipe-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);padding:1.1rem;display:flex;flex-direction:column;gap:.5rem}
@@ -34,12 +23,12 @@ h2{font-size:1.25rem;margin:2.2rem 0 .8rem;letter-spacing:-.01em}
 .recipe-letter{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:600;flex:none}
 .recipe-name{font-weight:600;font-size:1.05rem}
 .recipe-ratio{color:var(--muted);font-weight:700}
-.badge{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:.05rem .5rem}
+.badge{font-size:.75rem;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:.05rem .5rem}
 .recipe-goal{margin:0;color:var(--muted);font-size:.9rem}
 .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
 .stat{background:var(--surface2);border-radius:var(--radius-md);padding:.55rem;text-align:center}
 .stat strong{display:block;font-size:1.05rem}
-.stat span{display:block;color:var(--muted);font-size:.66rem;text-transform:uppercase;letter-spacing:.06em}
+.stat span{display:block;color:var(--muted);font-size:.75rem;}
 .recipe-use{margin:0;padding-left:1.1rem;font-size:.88rem}
 .recipe-card .btn{align-self:flex-start;margin-top:auto}
 .calc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
@@ -52,20 +41,17 @@ h2{font-size:1.25rem;margin:2.2rem 0 .8rem;letter-spacing:-.01em}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface)}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 th,td{text-align:left;padding:.6rem .75rem;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:var(--surface2);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+th{background:var(--surface2);font-size:.78rem;}
 tr:last-child td{border-bottom:0}
 ol.steps{margin:0;padding-left:1.2rem}
 ol.steps li{margin-bottom:.4rem}
 ul.plain{margin:.4rem 0 0;padding-left:1.1rem}
 .sources{font-size:.8rem;color:var(--muted)}
 .sources a{word-break:break-word}
-.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);text-decoration:none;border-radius:999px;padding:.5rem .9rem;cursor:pointer;font-weight:600;font-size:.82rem;display:inline-flex;align-items:center;gap:.4rem}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
 @media(max-width:620px){.calc-grid{grid-template-columns:1fr 1fr}.calc-grid label:first-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/site-nav.css">
+<link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body>
 <header class="topbar">

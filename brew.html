@@ -14,42 +14,35 @@
 try{const t=localStorage.getItem("gaggimate-theme");document.documentElement.dataset.theme=t||"dark";}catch(e){}
 </script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100svh;background:var(--bg);color:var(--text);font-family:var(--gm-font);-webkit-font-smoothing:antialiased}
-a{color:inherit}button{font:inherit}
-.icon-btn{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:.5rem .8rem;cursor:pointer}
-.container{max-width:520px;margin:auto;padding:1.2rem 1.1rem 3rem;text-align:center}
-.coffee-name{font-family:var(--gm-font-display);font-size:clamp(1.9rem,8vw,2.6rem);font-weight:600;letter-spacing:0;line-height:1.05;margin:.8rem 0 .2rem;text-transform:uppercase}
+.coffee-name{font-family:var(--gm-font-display);font-size:clamp(1.9rem,8vw,2.6rem);font-weight:600;line-height:1.05;margin:.8rem 0 .2rem;}
 .coffee-sub{color:var(--muted);font-weight:700;margin:0 0 1.4rem}
-.dose-flow{display:flex;align-items:center;justify-content:center;gap:1rem;font-family:var(--gm-font-display);font-size:clamp(2.6rem,13vw,4rem);font-weight:600;letter-spacing:-.03em;line-height:1}
+.dose-flow{display:flex;align-items:center;justify-content:center;gap:1rem;font-family:var(--gm-font-display);font-size:clamp(2.6rem,13vw,4rem);font-weight:600;line-height:1}
 .dose-flow .arrow{font-size:.5em;color:var(--accent)}
 .ratio{color:var(--gold);font-weight:600;font-size:1.3rem;margin:.5rem 0 1.3rem}
 .stat-row{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-bottom:1.6rem}
 .stat-chip{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:.9rem 1.2rem;min-width:110px}
 .stat-chip strong{display:block;font-size:1.4rem}
-.stat-chip span{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;margin-top:.2rem}
+.stat-chip span{display:block;color:var(--muted);font-size:.75rem;margin-top:.2rem}
 .grinder-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-xl);padding:1.1rem;margin-bottom:1.6rem;font-size:1.15rem;font-weight:600}
-.grinder-card span{display:block;color:var(--muted);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.3rem}
+.grinder-card span{display:block;color:var(--muted);font-size:.78rem;font-weight:700;margin-bottom:.3rem}
 .phase-timeline{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-xl);padding:1.1rem 1.2rem;margin-bottom:1.6rem}
-.phase-timeline h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 .8rem}
+.phase-timeline h2{font-size:.85rem;color:var(--muted);margin:0 0 .8rem}
 .phase-timeline ol{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
 .phase-timeline li{display:flex;justify-content:space-between;gap:.8rem;font-size:1.05rem;font-weight:700}
 .phase-timeline li span{color:var(--muted);font-weight:700;font-size:.92rem}
 .checklist{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-xl);padding:1.1rem 1.2rem;margin-bottom:1.6rem}
-.checklist h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 .7rem}
+.checklist h2{font-size:.85rem;color:var(--muted);margin:0 0 .7rem}
 .checklist label{display:flex;align-items:center;gap:.7rem;padding:.6rem 0;font-size:1.1rem;font-weight:700;border-bottom:1px solid var(--line)}
 .checklist label:last-child{border-bottom:0}
 .checklist input{width:22px;height:22px;accent-color:var(--accent)}
 .btn-row{display:flex;flex-direction:column;gap:.7rem}
 .btn-big{display:block;width:100%;border:1px solid var(--line);background:var(--surface2);color:var(--text);text-decoration:none;border-radius:var(--gm-radius-control);padding:1rem;font-weight:600;font-size:1.05rem;cursor:pointer}
 .btn-big.primary{background:var(--accent);border-color:transparent;color:var(--on-accent)}
-.status{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-lg);padding:1rem 1.1rem;color:var(--muted)}.status.error{border-color:#c06a68}
 .wake-note{color:var(--muted);font-size:.75rem;margin-top:1rem}
 @media(orientation:landscape) and (max-height:500px){.container{max-width:760px}.dose-flow{font-size:clamp(1.8rem,7vw,2.6rem)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/site-nav.css">
+<link rel="stylesheet" href="assets/css/app.css">
 <style>/* brew mode is a phone-sized view used at the machine: keep its narrow centred column */
 main.container.brew-container{max-width:520px;padding-top:1.2rem;text-align:center}</style>
 </head>
