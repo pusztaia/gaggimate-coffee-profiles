@@ -51,6 +51,25 @@ A JSON profilokat a GaggiMate Web UI-ban lehet importálni: **Profiles → Impor
 | Bagira - Ethiopia Halo Beriti | [`ethiopia-halo-beriti-39s-scale-v2.json`](profiles/bagira-halo-beriti/ethiopia-halo-beriti-39s-scale-v2.json) | 43.5 g | 39 s |
 | Bagira - Kenya Kainamui AA | [`kenya-kii-aa-40s-scale-v1.json`](profiles/bagira-kenya-kainamui-aa/kenya-kii-aa-40s-scale-v1.json) | 43.0 g | 40 s |
 
+### Saját helyi változatok (BenchMate generátor, gépi mentés)
+
+A BenchMate generátorával készült, illetve a gépről 2026-12-05-én mentett profilok, a kávé saját mappájában, a többi változat mellett. A *gépen* jelölésű a gépen futó példány.
+
+| Kávé | Változat | JSON | Dózis | Stop súly | Safety Timeout |
+|---|---|---|---:|---:|---:|
+| Bagira - Costa Rica Finca San Calletano | Modern Sweet · 18 g | [`costa-rica-san-calletano-modern-sweet-18g.json`](profiles/bagira-costa-rica-finca-san-calletano/costa-rica-san-calletano-modern-sweet-18g.json) | 18 g | 36.5 g | 48 s |
+| Bagira - Costa Rica Finca San Calletano | Modern Sweet · 19 g | [`costa-rica-san-calletano-modern-sweet-19g.json`](profiles/bagira-costa-rica-finca-san-calletano/costa-rica-san-calletano-modern-sweet-19g.json) | 19 g | 38.6 g | 48 s |
+| Bagira - Ethiopia Halo Beriti | Bloom & Decline · 19 g | [`ethiopia-halo-beriti-bloom-decline-19g.json`](profiles/bagira-halo-beriti/ethiopia-halo-beriti-bloom-decline-19g.json) | 19 g | 40.7 g | 57 s |
+| Bagira - Ethiopia Halo Beriti | Scale V2 · őrlés 12 | [`ethiopia-halo-beriti-grind12-v2.json`](profiles/bagira-halo-beriti/ethiopia-halo-beriti-grind12-v2.json) | 19 g | 42.0 g | 54 s |
+| Bagira - Kenya Kainamui AA | Bloom & Decline · 20 g / 44 g | [`kenya-kainamui-aa-bloom-decline-20g-44g.json`](profiles/bagira-kenya-kainamui-aa/kenya-kainamui-aa-bloom-decline-20g-44g.json) | 20 g | 42.5 g | 55 s |
+| Bagira - Kenya Kainamui AA | Bloom & Decline · gépen | [`kenya-kainamui-aa-bloom-decline.json`](profiles/bagira-kenya-kainamui-aa/kenya-kainamui-aa-bloom-decline.json) | 20 g | 42.5 g | 58 s |
+| Impresso - El Salvador Ochupse | Scale V3 · 18,5 g / 41 g | [`el-salvador-ochupse-93c-v3-18-5g.json`](profiles/el-salvador-ochupse/el-salvador-ochupse-93c-v3-18-5g.json) | 18.5 g | 41.0 g | 50 s |
+| Impresso - El Salvador Ochupse | Modern Sweet · 19 g | [`el-salvador-ochupse-modern-sweet-19g.json`](profiles/el-salvador-ochupse/el-salvador-ochupse-modern-sweet-19g.json) | 19 g | 43.0 g | 43 s |
+| Impresso - Honduras Las Calaveras | Modern Sweet · 19 g | [`honduras-las-calaveras-modern-sweet-19g.json`](profiles/honduras-las-calaveras/honduras-las-calaveras-modern-sweet-19g.json) | 19 g | 38.6 g | 44 s |
+| Impresso - Honduras Las Calaveras | Modern Sweet · gépen | [`honduras-las-calaveras-modern-sweet-machine.json`](profiles/honduras-las-calaveras/honduras-las-calaveras-modern-sweet-machine.json) | 19 g | 38.6 g | 44 s |
+| Impresso - Kenya Kirinyaga PB | Bloom & Decline · 18 g | [`kirinyaga-bloom-decline-18g.json`](profiles/kirinyaga/kirinyaga-bloom-decline-18g.json) | 18 g | 38.1 g | 56 s |
+| Impresso - Kenya Kirinyaga PB | Bloom & Decline · 19 g | [`kirinyaga-bloom-decline-19g.json`](profiles/kirinyaga/kirinyaga-bloom-decline-19g.json) | 19 g | 44.1 g | 55 s |
+
 ---
 
 ## Általános (nem kávé-specifikus) profilok
@@ -61,6 +80,7 @@ A JSON profilokat a GaggiMate Web UI-ban lehet importálni: **Profiles → Impor
 | Cremina lever machine | Sötét pörkölésű, testes, édes, leveres espresso | [`profile-lever.json`](profiles/cremina-lever/profile-lever.json) | [`cremina-lever-recipe.md`](profiles/cremina-lever/cremina-lever-recipe.md) |
 | Damian's LM Leva | Modern specialty, világos-közepes pörköléshez | [`profile-lmleva.json`](profiles/damians-lm-leva/profile-lmleva.json) | [`damians-lm-leva-recipe.md`](profiles/damians-lm-leva/damians-lm-leva-recipe.md) |
 | Adaptive v2 | Univerzális, adaptív preinfusion, light-to-medium pörköléshez | [`profile-adapt.json`](profiles/adaptive-v2/profile-adapt.json) | [`adaptive-v2-recipe.md`](profiles/adaptive-v2/adaptive-v2-recipe.md) |
+| PID Calibration v2.1 | Utility, kávé nélkül: 10 perc tartás, szimulált lövések visszatöltéssel (24 perc) | [`pid-calibration-v2-1.json`](profiles/pid-calibration/pid-calibration-v2-1.json) | [`pid-calibration-recipe.md`](profiles/pid-calibration/pid-calibration-recipe.md) |
 
 ---
 
